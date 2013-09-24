@@ -1,1 +1,4 @@
-Welcome to the w3act wiki!
+w3act - WWW Annotation & Curation Tool
+--------------------------------------
+
+*[Data model]
