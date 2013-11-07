@@ -17,8 +17,12 @@ From here, they can find out:
 
 * If the URI, or a closely related URI (e.g. same domain), already has an entry in ACT.
 * If the URI has been crawled (hook into Monitrix).
-* If the item is available from any of the Wayback instances (i.e. hooks to Wayback API).
-* FUTURE If the item is held in other archives, a la http://www.webarchive.org.uk/mementos/search/http://www.bbc.co.uk/news/
+* If the URI is available from any of the Wayback instances (i.e. hooks to Wayback API).
+
+What this page should also do, but does not do yet:
+
+* Tell you if the URI falls in scope for crawling, or whether additional permissions will be needed.
+* Tell you if the URI is held in other archives, a la http://www.webarchive.org.uk/mementos/search/http://www.bbc.co.uk/news/
 
 ### Stage 2 - Adding an entry ###
 This uses the same form as the entry editor (below). However, the URL is passed in and should appear in the, and a number of other parameters should also be set.
