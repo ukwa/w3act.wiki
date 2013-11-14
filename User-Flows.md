@@ -1,4 +1,4 @@
-[[_TOC_]]
+'[[_TOC_]]
 
 # Adding An Entry ##
 This is the a crucial user workflow - adding an entry to W3ACT. In the prototype, this is a single page form, but in this version, we need to break the workflow down.
