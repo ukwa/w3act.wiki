@@ -21,7 +21,7 @@ From here, they can find out:
 
 What this page should also do, but does not do yet:
 
-* Tell you if the URI falls in scope for crawling, or whether additional permissions will be needed.
+* Tell you if the URI falls in [scope](Scope) for crawling, or whether additional permissions will be needed.
 * Tell you if the URI is held in other archives, a la http://www.webarchive.org.uk/mementos/search/http://www.bbc.co.uk/news/
 
 ### Stage 2 - Adding an entry ###
