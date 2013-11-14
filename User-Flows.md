@@ -28,9 +28,7 @@ What this page should also do, but does not do yet:
 This uses the same form as the entry editor (below). However, the URL is passed in and should appear in the, and a number of other parameters should also be set.
 
 * Title, pulled from page.
-* Legal Deposit Status
-    * Ends with .uk
-    * GeoIP settings to be looked up.
+* Automatically determineds [[Scope]] status.
 
 TBC
 
