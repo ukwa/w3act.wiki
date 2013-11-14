@@ -1,4 +1,4 @@
-A critical aspect of w3act is to decide whether a given URL is in scope. In particular, although any URL is allowed to be entered into w3act, the user interface MUST make it clear to the user whether the Target is in scope, and the [Crawl Feeds] MUST NOT contain Targets that are not in scope.
+A critical aspect of w3act is to decide whether a given URL is in scope. In particular, although any URL is allowed to be entered into w3act, the user interface MUST make it clear to the user whether the Target is in scope, and the [[Crawl Feeds]] MUST NOT contain Targets that are not in scope.
 
 ## Current Scoping Rules ##
 
