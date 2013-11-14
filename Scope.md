@@ -12,6 +12,10 @@ A Target is in scope if any of the following statements is true:
 * The Target is known to be a UK publication, according to correspondence with a curator (a manual boolean field plus a text field to hold details of the correspondence).
 * The Target is known to be a UK publication, in the professional judgement of a curator (a manual boolean field plus a text field to hold the justification).
 
+OR
+
+* The Target is one for which we have a license that gives us permission to crawl the site (and make it available), even if the Target does not fall under any Legal Deposit criteria.
+
 This is a policy matter, and so may change in the future. Therefore, the code that implements this logic must be declared one in a well-specified location and re-used throughout.
 
 Upon updating any of the relevant fields, this code should be re-run and used to populate an 'is in scope' field. This can be used to give immediate feedback to users as to whether further information is needed.
