@@ -1,10 +1,14 @@
-# Adding An Entry ##
+# Targets #
+
+https://raw.github.com/wiki/ukwa/w3act/flows/flow-targets.png
+
+## Adding An Entry ##
 This is the a crucial user workflow - adding an entry to W3ACT. In the prototype, this is a single page form, but in this version, we need to break the workflow down.
 
 1. Look up a URI.
 2. If appropriate, add a new entry.
 
-## Stage 1 - Look up a URI ###
+### Stage 1 - Look up a URI ###
 The user starts by looking up the URL of interest. This gives a status check, and allows the user to decide whether they need to create an entry for this item.
 
 Here is an example from the current prototype: 
@@ -24,7 +28,7 @@ What this page should also do, but does not do yet:
 * Tell you if the URI automatically falls in [scope](Scope) for crawling, or whether additional permissions will be needed.
 * Tell you if the URI is held in other archives, a la http://www.webarchive.org.uk/mementos/search/http://www.bbc.co.uk/news/
 
-## Stage 2 - Adding an entry ###
+### Stage 2 - Adding an entry ###
 This uses the same form as the entry editor (below). However, the URL is passed in and should appear in the, and a number of other parameters should also be set.
 
 * Title, pre-populated by being pulled from the original URL.
@@ -64,15 +68,15 @@ The highest priority is to establish the permission to crawl based on the [crawl
 
 TBA
 
-# Viewing A Target #
+## Viewing A Target ##
 This should use the same layout as the editor, but with static labels instead of form elements.
 
 Beneath the tabbed pane, the current set of known Instances of this Target should be shown. The system should check the known [Wayback endpoints](Data sources) whenever a Target page is viewed, and update the list of known Instances based on the currently available data.
 
-# Viewing An Instance #
+## Viewing An Instance ##
 As indicated above, a summary of an Instance may be viewed inline (within the Target page).
 
-# Annotating An Instance #
+## Annotating An Instance ##
 Individual Instances of a Target are annotated in order to QA them and in order to add them to Collections.
 
 # Permissions Flow #
