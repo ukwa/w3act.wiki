@@ -42,6 +42,7 @@ In the prototype, this was one long form. In the new version, this should be sim
     * Overall QA status
     * Key Site status
     * WCT/SPT IDs (to be shown only but not edited)
+    * Notes
 * Metadata
     * Description
     * Subject
