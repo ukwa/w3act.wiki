@@ -67,7 +67,10 @@ TBA
 ## Viewing A Target ##
 This should use the same layout as the editor, but with static labels instead of form elements.
 
-Beneath the tabbed pane, the current set of known Instances of this Target should be shown.
+Beneath the tabbed pane, the current set of known Instances of this Target should be shown. The system should check the known [Wayback endpoints](Data sources) whenever a Target page is viewed, and update the list of known Instances based on the currently available data.
+
+## Viewing An Instance ##
+As indicated above, a summary of an Instance may be viewed inline (within the Target page).
 
 ## Annotating An Instance ##
 Individual Instances of a Target are annotated in order to QA them and in order to add them to Collections.
