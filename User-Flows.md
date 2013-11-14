@@ -27,19 +27,45 @@ What this page should also do, but does not do yet:
 ### Stage 2 - Adding an entry ###
 This uses the same form as the entry editor (below). However, the URL is passed in and should appear in the, and a number of other parameters should also be set.
 
-* Title, pulled from page.
-* Automatically determineds [[Scope]] status.
-
-TBC
+* Title, pre-populated by being pulled from the original URL.
+* [Automatically determined scope status](scope).
 
 ## Adding/Editing A Target ##
-The same form is used to add or edit entries (aiming to avoid user confusion), but some fields may not be edited after they have been added.
+The same form is used to add or edit entries (aiming to avoid user confusion), but some fields may not be edited after they have been added. (TO BE SPECIFIED)
 
-In the prototype, this was one long form. In the new version, this should be simplified as much as possible, and use tabbed and/or collapsible sections.
+In the prototype, this was one long form. In the new version, this should be simplified as much as possible. The editor should present a horizontal array of tabs, one of each section of the editor:
 
-This highest priority is to establish the license to crawl, i.e. whether this is covered by Legal Deposit, and/or whether we have (or wish to request) explicit permission to crawl the site.
+* Basic information
+    * Title
+    * URL(s)
+    * Live site status
+    * QA status
+    * WCT/APT IDs
+* Metadata
+    * Description
+    * Subject
+    * Collection membership
+* Crawl permission
+    * Parameters relating to [crawl legal scope](Scope).
+* Crawl policy
+    * Crawl depth
+    * Crawl cap
+    * Whether to ignore Robots.txt
+    * FUTURE whitelist and/or backlist URLs/Regexes.
+
+
+TODO Add details.
+
+
+
+The highest priority is to establish the permission to crawl based on the [crawl scope policy](Scope).
 
 TBA
+
+## Viewing A Target ##
+This should use the same layout as the editor, but with static labels instead of form elements.
+
+Beneath the tabbed pane, the current set of known Instances of this Target should be shown.
 
 ## Annotating An Instance ##
 Individual Instances of a Target are annotated in order to QA them and in order to add them to Collections.
