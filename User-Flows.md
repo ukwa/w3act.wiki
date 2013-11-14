@@ -33,7 +33,7 @@ This uses the same form as the entry editor (below). However, the URL is passed 
 ## Adding/Editing A Target ##
 The same form is used to add or edit entries (aiming to avoid user confusion), but some fields may not be edited after they have been added. (TO BE SPECIFIED)
 
-In the prototype, this was one long form. In the new version, this should be simplified as much as possible. The editor should present a horizontal array of tabs, one of each section of the editor:
+In the prototype, this was one long form. In the new version, this should be simplified as much as possible. The editor should present a [horizontal array of tabs](http://getbootstrap.com/javascript/#tabs), one of each section of the editor:
 
 * Basic information
     * Title
@@ -50,6 +50,7 @@ In the prototype, this was one long form. In the new version, this should be sim
     * Nominating Organisation
 * Crawl permission
     * Parameters relating to [crawl legal scope](Scope).
+    * [Open License Request](#Permissions Flow) button.
 * Crawl policy
     * Crawl frequency, start date and end date (to be generalised to allow multiple entries for this set of fields, i.e. a crawl schedule composed of multiple crawl directives)
     * Crawl scope
@@ -57,12 +58,9 @@ In the prototype, this was one long form. In the new version, this should be sim
     * Whether to ignore Robots.txt
     * FUTURE whitelist and/or backlist URLs/Regexes.
 
+Along the bottom, a field should be presented for an optional comment on each revision.
 
-TODO Add details.
-
-
-
-The highest priority is to establish the permission to crawl based on the [crawl scope policy](Scope).
+The highest priority is to establish the permission to crawl based on the [crawl scope policy](Scope), and therefore a [label](http://getbootstrap.com/components/#labels) on the 'Crawl permissions' tab should be used to make it clear whether an item currently falls in scope or whether additional permissions are needed.
 
 TBA
 
