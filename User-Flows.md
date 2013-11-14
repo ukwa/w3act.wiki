@@ -51,7 +51,7 @@ In the prototype, this was one long form. In the new version, this should be sim
 * Crawl permission
     * Parameters relating to [crawl legal scope](Scope).
 * Crawl policy
-    * Crawl frequency
+    * Crawl frequency, start date and end date (to be generalised to allow multiple entries for this set of fields, i.e. a crawl schedule composed of multiple crawl directives)
     * Crawl scope
     * Crawl depth (or rather, crawl cap)
     * Whether to ignore Robots.txt
