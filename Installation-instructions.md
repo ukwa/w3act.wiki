@@ -22,7 +22,7 @@ Postgres needs to be initialised:
     # service postgresql-9.3 start
 - this should start Postgres on default port 5432
 
-Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should have full permissions.
+Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should be set as owner.
 First, log into the newly created 'postgres' account:
 
     # su - postgres
