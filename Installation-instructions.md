@@ -6,11 +6,15 @@ As outlined in the [README][1], w3act requires Play, Java, and by default requir
     yum install play java postgres < WHAT ACTUALLY HAPPENS HERE?
     pgsql create use and DB with usual pw < WHAT ACTUALLY HAPPENS HERE?
 
+TODO Fill out the actualy command used.
+
 ## Setting up a development instance
 
     $ git clone --recursive git@github.com:ukwa/w3act.git
     $ cd w3act
     $ play run
+
+TODO Check this is correct.
 
 ## Setting up a test instance
 
@@ -18,6 +22,8 @@ As outlined in the [README][1], w3act requires Play, Java, and by default requir
     $ cd w3act
     $ play start
     ^D
+
+TODO Describe this a but more and check it is correct.
 
 ## Setting up a production instance
 
