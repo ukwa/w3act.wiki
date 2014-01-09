@@ -1,9 +1,25 @@
-This detailed installation instructions are intended for RHEL/CentOS.
+These detailed installation instructions are intended for RHEL6.
 
 ## Pre-requisites
-As outlined in the [README][1], w3act requires Play, Java, and by default requires a PostgreSQL database to connect to.
+As outlined in the [README][1], w3act requires Java, Play, and by default a PostgreSQL database to connect to.
 
-    yum install play java postgres < WHAT ACTUALLY HAPPENS HERE?
+### Java
+Our Java installation is manual and uses the Oracle jdk-7u45-linux-x64.tar.gz, which means that our 'java -version' is "build 1.7.0_45-b18". However, it is assumed that any Java v7 JDK is appropriate. This version should be the system default Java service.
+
+### Play
+Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework.com/download. Note this play version is 2.2.1 and should be the system default Play service.
+
+### Postgres
+Our Postgres installation is internal, but principally:
+- 'yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm'
+- 'yum install postgres93-server'
+- 'chkconfig postgresql-9.3 on'
+
+Postgres needs to be initialised:
+- 'service postgresql-9.3 initdb'
+- 'service postgresql-9.3 start' - this should start Postgres on default port 5432
+
+Once Postgres is installed, the 'w3actprod' database should be created for the user 'training'.
     pgsql create use and DB with usual pw < WHAT ACTUALLY HAPPENS HERE?
 
 TODO Fill out the actualy command used.
