@@ -11,18 +11,21 @@ Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework
 
 ### Postgres
 Our Postgres installation is internal, but principally:
-- 'yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm'
-- 'yum install postgres93-server'
-- 'chkconfig postgresql-9.3 on'
+     yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm
+    yum install postgres93-server
+    chkconfig postgresql-9.3 on
 
 Postgres needs to be initialised:
-- 'service postgresql-9.3 initdb'
-- 'service postgresql-9.3 start' - this should start Postgres on default port 5432
+    service postgresql-9.3 initdb
+    service postgresql-9.3 start
+- this should start Postgres on default port 5432
 
-Once Postgres is installed, the 'w3actprod' database should be created for the user 'training'.
-    pgsql create use and DB with usual pw < WHAT ACTUALLY HAPPENS HERE?
+Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should have full permissions.
+First, log into the newly created 'postgres' account:
+    su - postgres
+    createuser --createdb --pwprompt training
+    createdb w3actprod --owner=training
 
-TODO Fill out the actualy command used.
 TODO Maxmind GeoIP2 is pre-packaged in the repo, right?
 
 ## Setting up a development instance
