@@ -12,37 +12,38 @@ Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework
 ### Postgres
 Our Postgres installation is internal, but principally:
 
-     yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm
-
-    yum install postgres93-server
-    chkconfig postgresql-9.3 on
+    # yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm
+    # yum install postgres93-server
+    # chkconfig postgresql-9.3 on
 
 Postgres needs to be initialised:
-    service postgresql-9.3 initdb
-    service postgresql-9.3 start
+
+    # service postgresql-9.3 initdb
+    # service postgresql-9.3 start
 - this should start Postgres on default port 5432
 
 Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should have full permissions.
 First, log into the newly created 'postgres' account:
-    su - postgres
-    createuser --createdb --pwprompt training
-    createdb w3actprod --owner=training
 
-TODO Maxmind GeoIP2 is pre-packaged in the repo, right?
+    # su - postgres
+    $ createuser --createdb --pwprompt training
+    $ createdb w3actprod --owner=training
+    $ exit
+
+### Maxmind
+There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
 
 ## Setting up a development instance
 
-    $ git clone --recursive git@github.com:ukwa/w3act.git
-    $ cd w3act
-    $ play run
-
-TODO Check this is correct.
+    # git clone --recursive git@github.com:ukwa/w3act.git
+    # cd w3act
+    # play run
 
 ## Setting up a test instance
 
-    $ git clone --recursive git@github.com:ukwa/w3act.git
-    $ cd w3act
-    $ play start
+    # git clone --recursive git@github.com:ukwa/w3act.git
+    # cd w3act
+    # play start
     ^D
 
 TODO Describe this a but more and check it is correct.
@@ -51,8 +52,11 @@ TODO Describe this a but more and check it is correct.
 
 ### Create a binary distribution
 
-    $ git clone --recursive git@github.com:ukwa/w3act.git
-    $ cd w3act
+    # git clone --recursive git@github.com:ukwa/w3act.git
+    # cd w3act
+    # play clean stage
+
+This creates the service start-up script within target/universal/stage/bin/w3act
 
 TODO How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
 
