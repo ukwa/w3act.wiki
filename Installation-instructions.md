@@ -11,7 +11,9 @@ Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework
 
 ### Postgres
 Our Postgres installation is internal, but principally:
+
      yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm
+
     yum install postgres93-server
     chkconfig postgresql-9.3 on
 
