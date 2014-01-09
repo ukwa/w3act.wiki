@@ -7,6 +7,7 @@ As outlined in the [README][1], w3act requires Play, Java, and by default requir
     pgsql create use and DB with usual pw < WHAT ACTUALLY HAPPENS HERE?
 
 TODO Fill out the actualy command used.
+TODO Maxmind GeoIP2 is pre-packaged in the repo, right?
 
 ## Setting up a development instance
 
