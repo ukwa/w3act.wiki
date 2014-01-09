@@ -30,6 +30,8 @@ First, log into the newly created 'postgres' account:
     $ createdb w3actprod --owner=training
     $ exit
 
+Postgres user authentication also needs to be amended. Change the 'local' and IPv4 'host' methods to 'password' within .../postgresql-9.3/pg_hba.conf
+
 ### Maxmind
 There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
 
