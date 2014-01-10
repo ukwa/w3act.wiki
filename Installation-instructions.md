@@ -134,12 +134,12 @@ There are two possibilities. The first one is to configure the logging level usi
 
 Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to conf/ directory of your application. In this file you can specify your logging output e.g. production.log:
 
-  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
-     <file>/var/log/production.log</file>
-     <encoder>
-       <pattern>%date - [%level] - from %logger in %thread %n%message%n%xException%n</pattern>
-     </encoder>
-   </appender>
+    # <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    #     <file>/var/log/production.log</file>
+    #     <encoder>
+    #         <pattern>%date - [%level] - from %logger in %thread %n%message%n%xException%n</pattern>
+    #     </encoder>
+    # </appender>
 
 Using "-Dlogger.file" property you can specify another logback configuration file to be loaded from the file system. E.g.
 
