@@ -115,8 +115,8 @@ If sbt cache cause problems use:
 
 or one of the required scripts:
  
-   # ./cleanup.sh for Linux or cleanup.bat for Windows removes all target folders and database tables
-   # ./cleanup-evolutions.sh for Linux or cleanup-evolutions.bat for Windows removes evolution folder
+    # ./cleanup.sh for Linux or cleanup.bat for Windows removes all target folders and database tables
+    # ./cleanup-evolutions.sh for Linux or cleanup-evolutions.bat for Windows removes evolution folder
 
 ## Setting up a test instance
 
