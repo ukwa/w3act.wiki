@@ -42,9 +42,11 @@ Postgres needs to be initialised:
     # service postgresql-9.3 start
 - this should start Postgres on default port 5432
 
-Edit Postgres configuration files:
+Postgres user authentication also needs to be amended. Change the 'local' and IPv4 'host' methods to 'password' within '(postgres installation directory)/pg_hba.conf'. Edit Postgres configuration files:
+
     # vim /var/lib/pgsql/9.3/data/postgresql.conf
-    add or enable following settings:
+
+add or enable following settings:
 
     listen_addresses = '*'          # what IP address(es) to listen on;
                                     # comma-separated list of addresses;
@@ -61,9 +63,11 @@ Edit Postgres configuration files:
     host    all             all             ::1/128                 md5
 
 After editing service restart is required:
+
     # service postgresql-9.3 restart
 
 Check if server is running on port 5432:
+
     # netstat -ant | grep 5432
 
 Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should be set as owner.
@@ -73,13 +77,14 @@ First, log into the newly created 'postgres' account:
     $ createuser -P (as a password use e.g. 'training')
     $ createdb w3actprod
     $ psql w3actprod
-    Using psql program you can apply 'help' command. For exit use '\q' command.
+
+Using psql program you can apply 'help' command. For exit use '\q' command.
+
     w3actprod=# CREATE USER training WITH SUPERUSER LOGIN PASSWORD 'training';
     $ exit
 
-Postgres user authentication also needs to be amended. Change the 'local' and IPv4 'host' methods to 'password' within '(postgres installation directory)/pg_hba.conf'
-
 Install GUI for database handling:
+
     # yum install pgadmin3_93
     
 After you've started this program use button "Add a connection to a server" in a left upper coner. 
