@@ -130,11 +130,11 @@ Different kinds of tests are implemented in this project and can be find in test
     # Integration tests a necessary to check content of created internet pages or to start browser. For this task we also employ Selenium WebDriver in order to automatically run in browser different W3ACT pages starting with login page.
     # Application test employed to evaluate general functionality and HTML page contents.
     # Models testing is used to test created domain model and it's connection to database.
-    # Additionaly was setup [Travis][5] automated testing combined with Github submissions of this project.
+    # Additionaly was setup [Travis](https://travis-ci.org/ukwa/w3act/) automated testing combined with Github submissions of this project.
  
 ## Setting up a production instance
 
-In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you can make import of conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions (-DapplyDownEvolutions.<database>=true) that are required to start production application. It is important for production mode to have evolution scripts for database before start e.g. \w3act\conf\evolutions\default\1.sql
+In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you can make import of conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions ("-DapplyDownEvolutions.<database>=true") that are required to start production application. It is important for production mode to have evolution scripts for database before start e.g. \w3act\conf\evolutions\default\1.sql
 
     # include "application.conf"
 
@@ -148,18 +148,25 @@ Download the project sources from Github and use stage command to prepare your a
 
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
+
 Use play command if it is in path:
+
     # play clean stage
+
 or directly from play installation:
+
     # /home/ait/Downloads/play-2.2.0/play clean stage
 
 This cleans and compiles your application and copies them to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
 Run created script for Linux:
+
    # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
+
 or for Windows:
+
    # target/universal/stage/bin/w3actprod.bat
 
-When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf that essentially means the same and looks up in conf/ directory of the project for given file. Third possibility would be to use e.g. -Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf but then you have to provide this URL.
+When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf that essentially means the same and looks up in conf/ directory of the project for given file. Third possibility would be to use e.g. "-Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf" but then you have to provide this URL.
 
 ### Logging configuration
 
@@ -189,25 +196,30 @@ Using "-Dlogger.file" property you can specify another logback configuration fil
 
 ### Create a binary distribution
 
-If you want to deploy your application to the server without any dependency on Play itself you can do this with the dist task. This task will build a binary version of your application and produces a ZIP file containing all JAR files needed to run your application in the target/universal folder of your application.
+If you want to deploy your application to the server without any dependency on Play itself you can do this with the dist task. This task will build a binary version of your application and produces a ZIP file in target/universal/w3act-1.0.zip containing all JAR files needed to run your application in the target/universal folder of your application.
 
     # play dist
 
 For Windows users a start script will be produced with a .bat file extension. 
 The Linux you will need to add Unix file permissions. Because when the file is expanded the start script will be required to be set as an executable:
 
+    $ unzip target/universal/w3act-1.0.zip
     $ chmod +x /path/to/bin/w3act
 
-Where 'w3act' is a project name.
+Where 'w3act' is a project name. w3act-1.0 directory will be created that contains bin/ folder with start scripts.
 
 How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
 
 ### Deploy a binary distribution
 
-TODO How to use the package created above.
+Use the package created above employing generated w3act.BAT start script for Windows or shell script for Linux. Use necessary parameter e.g. for evolutions:
+
+    $ cd w3act-1.0
+    $ ./bin/w3act -DapplyDownEvolutions.w3act=true
+
+Where w3act in applyDownEvolutions parameter stands for database name.
 
 [1]: https://github.com/ukwa/w3act/blob/master/README.md
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
 [3]: http://www.scala-sbt.org/sbt-native-packager/
 [4]: http://www.playframework.com/documentation/2.2.x/ProductionConfiguration
-[5]: https://travis-ci.org/ukwa/w3act/
