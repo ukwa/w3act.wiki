@@ -160,11 +160,11 @@ or directly from play installation:
 This cleans and compiles your application and copies them to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
 Run created script for Linux:
 
-   # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
+    # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
 
 or for Windows:
 
-   # target/universal/stage/bin/w3actprod.bat
+    # target/universal/stage/bin/w3actprod.bat
 
 When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf that essentially means the same and looks up in conf/ directory of the project for given file. Third possibility would be to use e.g. "-Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf" but then you have to provide this URL.
 
