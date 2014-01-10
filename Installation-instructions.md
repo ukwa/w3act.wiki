@@ -8,7 +8,8 @@ Our Java installation is manual and uses the Oracle jdk-7u45-linux-x64.tar.gz, w
 
 Alternatively use following commands:
     # cd /home/ait/Downloads/
-    # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F" "http://download.oracle.com/otn-pub/java/jdk/7u45-b18/jdk-7u45-linux-x64.tar.gz"
+    # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F"   
+"http://download.oracle.com/otn-pub/java/jdk/7u45-b18/jdk-7u45-linux-x64.tar.gz"
 
 Open java JDK archive:
     # tar xzf jdk-7u45-linux-x64.tar.gz\?AuthParam\=1389315645_23d791afdb9b9b12eac71a5702d01ed1 
@@ -109,6 +110,32 @@ TODO Describe this a but more and check it is correct.
     # git clone git://github.com/ukwa/w3act.git w3act
     # cd w3act
     # play clean stage
+
+### Logging configuration
+
+There are two possibilities. The first one is to configure the logging level using the logger key in your conf/application.conf file. Play defines a default application logger for your application, which is automatically used when you use the default Logger operations.
+
+    # Root logger:
+    logger=ERROR
+
+    # Logger used by the framework:
+    logger.play=INFO
+
+    # Logger provided to your application:
+    logger.application=DEBUG
+
+Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to conf/ directory of your application. In this file you can specify your logging output e.g. production.log:
+
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+     <file>/var/log/production.log</file>
+     <encoder>
+       <pattern>%date - [%level] - from %logger in %thread %n%message%n%xException%n</pattern>
+     </encoder>
+   </appender>
+
+Using "-Dlogger.file" property you can specify another logback configuration file to be loaded from the file system. E.g.
+
+    # target/universal/stage/bin/w3actprod -Dconfig.file=conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.xml
 
 ### Create a binary distribution
 
