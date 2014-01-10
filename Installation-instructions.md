@@ -101,9 +101,31 @@ There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 
 TODO Describe this a but more and check it is correct.
 
 ## Setting up a production instance
+
+In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you can make import of conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions (-DapplyDownEvolutions.<database>=true) that are required to start production application. It is important for production mode to have evolution scripts for database before start e.g. \w3act\conf\evolutions\default\1.sql
+
+    # include "application.conf"
+
+    # db.default.driver=org.postgresql.Driver
+    # created database 'w3actprod' with user 'training' and password 'training'
+    # db.default.url="postgres://training:training@127.0.0.1/w3actprod"
+
+    # -DapplyDownEvolutions.w3actprod=true
+
+Download the project sources from Github and use stage command to prepare your application to be run in place:
+
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
+Use play command if it is in path:
     # play clean stage
+or directly from play installation:
+    # /home/ait/Downloads/play-2.2.0/play clean stage
+
+This cleans and compiles your application and copies them to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
+Run created script for Linux:
+   # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
+or for Windows:
+   # target/universal/stage/bin/w3actprod.bat
 
 ### Logging configuration
 
@@ -136,16 +158,7 @@ Using "-Dlogger.file" property you can specify another logback configuration fil
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
     # ./cleanup.sh for Linux or cleanup.bat for Windows
-Use play command if it is in path:
-    # play clean stage
-or directly from play installation:
-    # /home/ait/Downloads/play-2.2.0/play clean stage
-
-This creates the service start-up script within target/universal/stage/bin/w3act
-Run created script for Linux:
-   # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
-or for Windows:
-   # target/universal/stage/bin/w3actprod.bat 
+    # play dist
 
 TODO How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
 
