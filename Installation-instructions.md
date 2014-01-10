@@ -88,18 +88,50 @@ There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 
 
 ## Setting up a development instance
 
+To create a development instance of your application clone data sources from Github repository:
+
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
+
+Make necessary preparations in source code if necessary:
+    
+    # change parameter in configuration files
+    # create configuration file for production mode
+    # modify initial-data.yml file
+
+The file initial-data.yml is a text file that contains data for different database tables like e.g. user table, roles and permissions. 
+
+In order to run the application in development mode, use the run command:
+
     # play run
+
+or for debugging
+
+    # play debug run
+
+If sbt cache cause problems use:
+    
+    # play clean-all
+
+or one of the required scripts:
+ 
+   # ./cleanup.sh for Linux or cleanup.bat for Windows removes all target folders and database tables
+   # ./cleanup-evolutions.sh for Linux or cleanup-evolutions.bat for Windows removes evolution folder
 
 ## Setting up a test instance
 
-    # git clone https://github.com/ukwa/w3act.git
+For testing use command:
+
     # cd w3act
-    # play start
+    # play test
 
-TODO Describe this a but more and check it is correct.
+Different kinds of tests are implemented in this project and can be find in test/ directory:
 
+    # Integration tests a necessary to check content of created internet pages or to start browser. For this task we also employ Selenium WebDriver in order to automatically run in browser different W3ACT pages starting with login page.
+    # Application test employed to evaluate general functionality and HTML page contents.
+    # Models testing is used to test created domain model and it's connection to database.
+    # Additionaly was setup [Travis][5] automated testing combined with Github submissions of this project.
+ 
 ## Setting up a production instance
 
 In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you can make import of conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions (-DapplyDownEvolutions.<database>=true) that are required to start production application. It is important for production mode to have evolution scripts for database before start e.g. \w3act\conf\evolutions\default\1.sql
@@ -110,7 +142,7 @@ In order to separate your development application from production mode you can c
     # created database 'w3actprod' with user 'training' and password 'training'
     # db.default.url="postgres://training:training@127.0.0.1/w3actprod"
 
-    # -DapplyDownEvolutions.w3actprod=true
+    # applyDownEvolutions.w3actprod=true
 
 Download the project sources from Github and use stage command to prepare your application to be run in place:
 
@@ -126,6 +158,8 @@ Run created script for Linux:
    # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
 or for Windows:
    # target/universal/stage/bin/w3actprod.bat
+
+When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf that essentially means the same and looks up in conf/ directory of the project for given file. Third possibility would be to use e.g. -Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf but then you have to provide this URL.
 
 ### Logging configuration
 
@@ -155,12 +189,18 @@ Using "-Dlogger.file" property you can specify another logback configuration fil
 
 ### Create a binary distribution
 
-    # git clone https://github.com/ukwa/w3act.git
-    # cd w3act
-    # ./cleanup.sh for Linux or cleanup.bat for Windows
+If you want to deploy your application to the server without any dependency on Play itself you can do this with the dist task. This task will build a binary version of your application and produces a ZIP file containing all JAR files needed to run your application in the target/universal folder of your application.
+
     # play dist
 
-TODO How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
+For Windows users a start script will be produced with a .bat file extension. 
+The Linux you will need to add Unix file permissions. Because when the file is expanded the start script will be required to be set as an executable:
+
+    $ chmod +x /path/to/bin/w3act
+
+Where 'w3act' is a project name.
+
+How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
 
 ### Deploy a binary distribution
 
@@ -170,3 +210,4 @@ TODO How to use the package created above.
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
 [3]: http://www.scala-sbt.org/sbt-native-packager/
 [4]: http://www.playframework.com/documentation/2.2.x/ProductionConfiguration
+[5]: https://travis-ci.org/ukwa/w3act/
