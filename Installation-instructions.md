@@ -29,48 +29,34 @@ Check resultin java version:
 ### Play
 Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework.com/download. Note this play version is 2.2.1 and should be the system default Play service.
 
-### Postgres
-Our Postgres installation is internal, but principally:
+### PostgreSQL
+Our PostgreSQL installation is internal, but principally:
 
     # yum install http://yum.postgresql.org/9.3/redhat/rhel-6-x86_64/pgdg-redhat93-9.3-1.noarch.rpm
-    # yum install postgres93-server postgresql93-contrib
+    # yum install postgresql93-server
     # chkconfig postgresql-9.3 on
 
-Postgres needs to be initialised:
+PostgreSQL needs to be initialised:
 
     # service postgresql-9.3 initdb
     # service postgresql-9.3 start
-- this should start Postgres on default port 5432
+- this should start PostgreSQL on default port 5432
 
-Postgres user authentication also needs to be amended. Change the 'local' and IPv4 'host' methods to 'password' within '(postgres installation directory)/pg_hba.conf'. Edit Postgres configuration files:
+PostgreSQL user authentication also needs to be amended. Edit '(postgres installation directory)/pg_hba.conf':
 
-    # vim /var/lib/pgsql/9.3/data/postgresql.conf
-
-add or enable following settings:
-
-    listen_addresses = '*'          # what IP address(es) to listen on;
-                                    # comma-separated list of addresses;
-                                    # defaults to 'localhost'; use '*' for all
-                                    # (change requires restart)
-    port = 5432                     # (change requires restart)
-
-    # vim /var/lib/pgsql/9.3/data/pg_hba.conf
-    add or enable following settings:
     local   all             all                                     trust
     # IPv4 local connections:
     host    all             all             127.0.0.1/32            md5
-    # IPv6 local connections:
-    host    all             all             ::1/128                 md5
 
 After editing service restart is required:
 
     # service postgresql-9.3 restart
 
-Check if server is running on port 5432:
+Check that PostgreSQL is running on port 5432:
 
     # netstat -ant | grep 5432
 
-Once Postgres is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should be set as owner.
+Once PostgreSQL is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should be set as owner.
 First, log into the newly created 'postgres' account:
 
     # su -l postgres
