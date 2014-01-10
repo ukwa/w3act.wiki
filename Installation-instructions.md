@@ -9,7 +9,7 @@ Our Java installation is manual and uses the Oracle jdk-7u45-linux-x64.tar.gz, w
 Alternatively use following commands:
 
     # cd /home/ait/Downloads/
-    # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F"   
+    # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F" / 
 "http://download.oracle.com/otn-pub/java/jdk/7u45-b18/jdk-7u45-linux-x64.tar.gz"
 
 Open java JDK archive:
