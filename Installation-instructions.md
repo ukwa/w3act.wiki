@@ -94,20 +94,20 @@ There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 
 
 ## Setting up a development instance
 
-    # git clone --recursive git@github.com:ukwa/w3act.git
+    # git clone https://github.com/ukwa/w3act.git
     # cd w3act
     # play run
 
 ## Setting up a test instance
 
-    # git clone --recursive git@github.com:ukwa/w3act.git
+    # git clone https://github.com/ukwa/w3act.git
     # cd w3act
     # play start
 
 TODO Describe this a but more and check it is correct.
 
 ## Setting up a production instance
-    # git clone git://github.com/ukwa/w3act.git w3act
+    # git clone https://github.com/ukwa/w3act.git
     # cd w3act
     # play clean stage
 
@@ -139,7 +139,7 @@ Using "-Dlogger.file" property you can specify another logback configuration fil
 
 ### Create a binary distribution
 
-    # git clone --recursive git@github.com:ukwa/w3act.git
+    # git clone https://github.com/ukwa/w3act.git
     # cd w3act
     # ./cleanup.sh for Linux or cleanup.bat for Windows
 Use play command if it is in path:
