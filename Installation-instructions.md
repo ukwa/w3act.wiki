@@ -7,20 +7,24 @@ As outlined in the [README][1], w3act requires Java, Play, and by default a Post
 Our Java installation is manual and uses the Oracle jdk-7u45-linux-x64.tar.gz, which means that our 'java -version' is "build 1.7.0_45-b18". However, it is assumed that any Java v7 JDK is appropriate. This version should be the system default Java service.
 
 Alternatively use following commands:
+
     # cd /home/ait/Downloads/
     # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F"   
 "http://download.oracle.com/otn-pub/java/jdk/7u45-b18/jdk-7u45-linux-x64.tar.gz"
 
 Open java JDK archive:
+
     # tar xzf jdk-7u45-linux-x64.tar.gz\?AuthParam\=1389315645_23d791afdb9b9b12eac71a5702d01ed1 
 
 Set up this java version as a main java version:
+
     # alternatives --install /usr/bin/java java /home/ait/Downloads/jdk1.7.0_45/bin/java 2
     # alternatives --config java
     # alternatives --install /usr/bin/java java /home/ait/Downloads/jdk1.7.0_45/bin/java 2
     # alternatives --config java
 
 Check resultin java version:
+
     # java -version
 
 ### Play
