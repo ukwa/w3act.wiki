@@ -22,7 +22,7 @@ Set up this java version as a main java version:
     # alternatives --install /usr/bin/java java /home/ait/Downloads/jdk1.7.0_45/bin/java 2
     # alternatives --config java
 
-Check resultin java version:
+Check result via java version:
 
     # java -version
 
@@ -46,7 +46,7 @@ PostgreSQL user authentication also needs to be amended. Edit '(postgres install
 
     local   all             all                                     trust
     # IPv4 local connections:
-    host    all             all             127.0.0.1/32            md5
+    host    all             all             127.0.0.1/32            trust
 
 After editing service restart is required:
 
@@ -56,44 +56,22 @@ Check that PostgreSQL is running on port 5432:
 
     # netstat -ant | grep 5432
 
-Once PostgreSQL is installed, the user 'training' should be created and then the 'w3actprod' database created, which user 'training' should be set as owner.
-First, log into the newly created 'postgres' account:
+Once PostgreSQL is installed, the user 'training' should be created and then the 'w3act' database created, which user 'training' should be set as owner. Run:
 
-    # su -l postgres
-    $ createuser -P (as a password use e.g. 'training')
-    $ createdb w3actprod
-    $ psql w3actprod
-
-Using psql program you can apply 'help' command. For exit use '\q' command.
-
-    w3actprod=# CREATE USER training WITH SUPERUSER LOGIN PASSWORD 'training';
-    $ exit
-
-Install GUI for database handling:
-
-    # yum install pgadmin3_93
-    
-After you've started this program use button "Add a connection to a server" in a left upper coner. 
-Then fill input field for instance:
-
-    Name:           w3actprod
-    Host:           localhost
-    Port:           5432
-    MaintainanceDB: postgres
-    Username:       training
-    Password:       training
+    $ su - postgres -c "createuser --superuser --password training" (set password to 'training')
+    $ su - postgres -c "createdb --owner=training --username=training w3act"
+    $ su - postgres -c "psql -c 'grant all on database w3act to training' "
 
 ### Maxmind
 There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
 
 ## Setting up a development instance
-
 To create a development instance of your application clone data sources from Github repository:
 
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
 
-Make necessary preparations in source code if necessary:
+Make necessary amendments in source code if necessary:
     
     # change parameter in configuration files
     # create configuration file for production mode
@@ -118,14 +96,14 @@ or for debugging
 
     # play debug run
 
-If sbt cache cause problems use:
+If the sbt cache causes problems, use:
     
     # play clean-all
 
 or one of the required scripts:
  
-    # ./cleanup.sh for Linux or cleanup.bat for Windows removes all target folders and database tables
-    # ./cleanup-evolutions.sh for Linux or cleanup-evolutions.bat for Windows removes evolution folder
+    # ./cleanup.sh - to remove previous compiled code and DB data
+    # ./cleanup-evolutions.sh - to remove the evolution DB table creation/destruction SQL
 
 ## Setting up a test instance
 
@@ -148,10 +126,10 @@ In order to separate your development application from production mode you can c
     # include "application.conf"
 
     # db.default.driver=org.postgresql.Driver
-    # created database 'w3actprod' with user 'training' and password 'training'
-    # db.default.url="postgres://training:training@127.0.0.1/w3actprod"
+    # created database 'w3act' with user 'training' and password 'training'
+    # db.default.url="postgres://training:training@127.0.0.1/w3act"
 
-    # applyDownEvolutions.w3actprod=true
+    # applyDownEvolutions.w3act=true
 
 Download the project sources from Github and use stage command to prepare your application to be run in place:
 
@@ -167,9 +145,9 @@ or directly from play installation:
     # /home/ait/Downloads/play-2.2.0/play clean stage
 
 This cleans and compiles your application and copies them to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
-Run created script for Linux:
+Run created script:
 
-    # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf 
+    # target/universal/stage/bin/w3act -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.conf
 
 or for Windows:
 
@@ -190,10 +168,10 @@ There are two possibilities. The first one is to configure the logging level usi
     # Logger provided to your application:
     logger.application=DEBUG
 
-Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to conf/ directory of your application. In this file you can specify your logging output e.g. production.log:
+Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to conf/ directory of your application. In this file you can specify your logging output e.g. /var/log/w3act.log:
 
     # <appender name="FILE" class="ch.qos.logback.core.FileAppender">
-    #     <file>/var/log/production.log</file>
+    #     <file>/var/log/w3act.log</file>
     #     <encoder>
     #         <pattern>%date - [%level] - from %logger in %thread %n%message%n%xException%n</pattern>
     #     </encoder>
@@ -201,7 +179,7 @@ Another possibility is to use logback configuration. The default configuration f
 
 Using "-Dlogger.file" property you can specify another logback configuration file to be loaded from the file system. E.g.
 
-    # target/universal/stage/bin/w3actprod -Dconfig.file=conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.xml
+    # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.xml
 
 ### Create a binary distribution
 
