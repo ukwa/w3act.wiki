@@ -101,6 +101,15 @@ Make necessary preparations in source code if necessary:
 
 The file initial-data.yml is a text file that contains data for different database tables like e.g. user table, roles and permissions. 
 
+The installation specific Users should be defined in users.yml file in the manner:
+ 
+    - !!models.User
+        email:             max.mustermann@domain.com
+        name:              Max Mustermann
+        password:          secret
+        field_affiliation: COM
+        roles:             sys_admin, archivist
+
 In order to run the application in development mode, use the run command:
 
     # play run
