@@ -65,6 +65,9 @@ Once PostgreSQL is installed, the user 'training' should be created and then the
 ### Maxmind
 There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
 
+### Whois
+Whois lookup is a service for mapping between domain name and country. It is pre-packaged in this repository in "lib" folder and there is no further configuration required. If necessary, installation guidelines can be found in [README][1].
+
 ## Setting up a development instance
 To create a development instance of your application clone data sources from Github repository:
 
