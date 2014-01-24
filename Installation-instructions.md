@@ -79,6 +79,7 @@ Make necessary amendments in source code if necessary:
     # change parameter in configuration files
     # create configuration file for production mode
     # modify initial-data.yml file
+    # modify templates.yml file
 
 The file initial-data.yml is a text file that contains data for different database tables like e.g. user table, roles and permissions. 
 
@@ -90,6 +91,18 @@ The installation specific Users should be defined in users.yml file in the manne
         password:          secret
         field_affiliation: COM
         roles:             sys_admin, archivist
+
+The file templates.yml is a text file that contains data about different email templates. The installation specific templates should be defined in this file in the manner:
+ 
+    - !!models.MailTemplate
+        name:         General
+        type:         Permission Request
+        subject:      Our Archive
+        placeHolders: url, name
+        fromEmail:    my@email.com
+        text:         default.txt
+
+where text field comprises a path to the file with a template text.
 
 In order to run the application in development mode, use the run command:
 
