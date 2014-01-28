@@ -29,6 +29,13 @@ Check result via java version:
 ### Play
 Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework.com/download. Note this play version is 2.2.1 and should be the system default Play service.
 
+### Bootstrap
+In order to include bootstrap directory use commands:
+ 
+    # git submodule init
+    # git submodule update
+
+
 ### PostgreSQL
 Our PostgreSQL installation is internal, but principally:
 
