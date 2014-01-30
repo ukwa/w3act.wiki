@@ -85,6 +85,8 @@ Configuration settings for e-mail sending via SMTP is required. That should be d
     # PASS = "***"; The password for SMTP connection
     # PORT = "25"; The port for SMTP connection
 
+The file EmailHelper should not be submitted to Github.
+
 ## Setting up a development instance
 To create a development instance of your application clone data sources from Github repository:
 
