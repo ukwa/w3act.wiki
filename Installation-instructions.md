@@ -75,6 +75,16 @@ There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 
 ### Whois
 Whois lookup is a service for mapping between domain name and country. It is pre-packaged in this repository in "lib" folder and there is no further configuration required. If necessary, installation guidelines can be found in [README][1].
 
+### Crawl Permission Request via E-mail
+Configuration settings for e-mail sending via SMTP is required. That should be done in the Java class EmailHelper. This class supports e-mail configuration and sending. These settings are:
+
+    # HOST = "0.0.0.0"; The IP address of SMTP connection
+    # USER = "username"; The username for login in SMTP
+    # FROM = "from@domain.com"; The e-mail address of the sender
+    # TO   = "to@domain.com"; The e-mail address of receiver
+    # PASS = "***"; The password for SMTP connection
+    # PORT = "25"; The port for SMTP connection
+
 ## Setting up a development instance
 To create a development instance of your application clone data sources from Github repository:
 
