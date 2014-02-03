@@ -76,14 +76,13 @@ There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 
 Whois lookup is a service for mapping between domain name and country. It is pre-packaged in this repository in "lib" folder and there is no further configuration required. If necessary, installation guidelines can be found in [README][1].
 
 ### Crawl Permission Request via E-mail
-Configuration settings for e-mail sending via SMTP is required. That should be done in the Java class EmailHelper. This class supports e-mail configuration and sending. These settings are:
+Configuration settings for e-mail sending via SMTP is required. That should be done in the project configuration file 'w3act.properties". This file supports e-mail configuration and sending. These settings are:
 
-    # HOST = "0.0.0.0"; The IP address of SMTP connection
-    # USER = "username"; The username for login in SMTP
-    # FROM = "from@domain.com"; The e-mail address of the sender
-    # TO   = "to@domain.com"; The e-mail address of receiver
-    # PASS = "***"; The password for SMTP connection
-    # PORT = "25"; The port for SMTP connection
+    # host=0.0.0.0              // The IP address of SMTP connection
+    # user=Domain\\User         // The username for login in SMTP
+    # password=1234             // The password for SMTP connection
+    # from=archive@domain.com   // The e-mail address of the sender
+    # port=25                   // The port for SMTP connection
 
 The file EmailHelper should not be submitted to Github.
 
@@ -97,8 +96,14 @@ Make necessary amendments in source code if necessary:
     
     # change parameter in configuration files
     # create configuration file for production mode
-    # modify initial-data.yml file
-    # modify templates.yml file
+    # modify initial-data.yml file for roles and permissions configuration
+    # modify templates.yml file for templates configuration
+    # modify users.yml file for users configuration
+    # modify contact-persons.yml file for configuration of contact persons
+   
+Modify w3act.properties configuration file parameters (e.g. for Drupal access):
+    # drupal_user=username
+    # drupal_password=pwd
 
 The file initial-data.yml is a text file that contains data for different database tables like e.g. user table, roles and permissions. 
 
