@@ -102,6 +102,7 @@ Make necessary amendments in source code if necessary:
     # modify contact-persons.yml file for configuration of contact persons
    
 Modify w3act.properties configuration file parameters (e.g. for Drupal access):
+
     # drupal_user=username
     # drupal_password=pwd
 
