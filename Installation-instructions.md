@@ -100,6 +100,8 @@ Make necessary amendments in source code if necessary:
     # modify templates.yml file for templates configuration
     # modify users.yml file for users configuration
     # modify contact-persons.yml file for configuration of contact persons
+    # modify flags.yml file for configuration of using predefined list (submitted with default version)
+    # modify tags.yml file for configuration of open tags
    
 Modify w3act.properties configuration file parameters (e.g. for Drupal access):
 
@@ -128,6 +130,50 @@ The file templates.yml is a text file that contains data about different email t
         text:         default.txt
 
 where text field comprises a path to the file with a template text.
+
+The file flags.yml contains predefined list of attention flags:
+
+    - !!models.Flag
+        name:         PRIORITY_PERMISSION
+        description:  This flag marks priority permission
+
+    - !!models.Flag
+        name:         PRIORITY_CRAWL_AND_QA
+        description:  This flag marks priority crawl and QA
+
+    - !!models.Flag
+        name:         PRIORITY_QA
+        description:  This flag marks priority QA
+
+    - !!models.Flag
+        name:         QA_ISSUE_APPEARANCE
+        description:  This flag marks QA issue appearance
+
+    - !!models.Flag
+        name:         QA_ISSUE_FUNCTIONALITY
+        description:  This flag marks QA issue functionality
+
+    - !!models.Flag
+        name:         QA_ISSUE_CONTENT
+        description:  This flag marks QA issue content
+
+    - !!models.Flag
+        name:         FOLLOW_UP_PEMISSION
+        description:  This flag marks follow up permission
+
+    - !!models.Flag
+        name:         GENERAL_CHANGE_REQUEST
+        description:  This flag marks general change request
+
+The file tags.yml contains initial set of open tags in the manner:
+
+    - !!models.Tag
+        name:         science
+        description:  This site is related to science
+
+    - !!models.Tag
+        name:         sport
+        description:  This site is related to sport
 
 In order to run the application in development mode, use the run command:
 
