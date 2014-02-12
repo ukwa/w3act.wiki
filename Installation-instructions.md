@@ -297,14 +297,15 @@ Where w3act in applyDownEvolutions parameter stands for database name.
 
 The RHEL scripts are located in folder conf/sysv. 
 
-### In order to deploy project application into /opt/ folder on RHEL without the need for internet access use 'create-distribution-package' script that documents and supports the use of 'play dist' command in root directory of the project. This script creates RHEL deployment package for W3ACT project with the package structure:
+### Script create-distribution-package'
+In order to deploy project application into /opt/ folder on RHEL without the need for internet access use 'create-distribution-package' script that documents and supports the use of 'play dist' command in root directory of the project. This script creates RHEL deployment package for W3ACT project with the package structure:
 
-$     sysv
-$     w3act-1.0
-$         |_bin
-$         |_conf
-$         |_lib
-$         |_share
+    $     sysv
+    $     w3act-1.0
+    $         |_bin
+    $         |_conf
+    $         |_lib
+    $         |_share
 
 The resulting distribution package 'w3act-dist.zip' should contain: 
  
@@ -316,19 +317,20 @@ This script should be executed in a root directory of the project.
 We assume that zip and unzip program is installed and play software is installed in /etc/default/play-2.2.0
 
 Main definitions:
-$ PROJECT_NAME=w3act
-$ VERSION="$PROJECT_NAME"-1.0
-$ SOURCES_ZIP="$VERSION".zip
-$ PLAY_DIR=/etc/default/play-2.2.0
-$ SOURCE_DIR=target/universal
-$ DIST_ZIP="$PROJECT_NAME"-dist.zip
-$ SYSV_DIR=sysv
+    $ PROJECT_NAME=w3act
+    $ VERSION="$PROJECT_NAME"-1.0
+    $ SOURCES_ZIP="$VERSION".zip
+    $ PLAY_DIR=/etc/default/play-2.2.0
+    $ SOURCE_DIR=target/universal
+    $ DIST_ZIP="$PROJECT_NAME"-dist.zip
+    $ SYSV_DIR=sysv
 
 In this script we first clean up old distribution package. In a second step we build a binary version of the application in order to deploy it to the server without any dependency on Play itself using 'play dist'. Then we extract created sources ZIP. We add SysV init scripts and create distribution package as a ZIP. This package can be copied to opt folder on RHEL and unzipped there.
  
-$ Usage: ./create-deployment-package
+    $ Usage: ./create-deployment-package
 
-### All services are managed via SysV scripts from 'sysv' folder in distribution package. The SysV init script inside the main distribution will be installed to /etc/init.d/w3act and will support services like /etc/init.d/w3act [start|stop].
+### Script w3act-rhel-deployment
+All services are managed via SysV scripts from 'sysv' folder in distribution package. The SysV init script inside the main distribution will be installed to /etc/init.d/w3act and will support services like /etc/init.d/w3act [start|stop].
 
 The script 'w3act-rhel-deployment' supports W3ACT RHEL deployment with the default run level 3 (/etc/inittab). The location of the W3ACT project after unzipping of the distribution ZIP 'w3act-dist.zip' should be /opt/w3act-1.0. The structure of the W3ACT project related files under the "opt" folder should be the same as described above.
 
@@ -342,22 +344,23 @@ The distribution package contains:
 
 This script cleans up old configuration files and copies new configuration files to the folder /etc/sysconfig/w3act/ in order to isolate installation settings from code. Then we clean up old SysV init script and copy new file to the /etc/init.d. The last step is creation of the run level link.
 
-$ Usage: ./w3act-rhel-deployment 
+    $ Usage: ./w3act-rhel-deployment 
 
-### This SysV init script 'w3act' manages w3act services on RHEL
+### Script w3act
+This SysV init script 'w3act' manages w3act services on RHEL
 
  1. If needed change Linux run level to e.g. 3 use command 
-$     init 3 
+    $     init 3 
 
  2. Copy this script from /opt/w3act/sysv/ folder to the /etc/init.d/ folder using command 
-$     cp /opt/sysv/w3act /etc/init.d/ 
+    $     cp /opt/sysv/w3act /etc/init.d/ 
 
  3. Add rights using command
-$    chmod 755 /etc/init.d/w3act
+    $    chmod 755 /etc/init.d/w3act
 
  4. Create symlink to the /etc/init.d/w3act script in required /etc/rc5.d level folder e.g. for the level 3 use commands
-$     cd /etc/rc3.d
-$     ln -s /etc/init.d/w3act S99w3act
+    $     cd /etc/rc3.d
+    $     ln -s /etc/init.d/w3act S99w3act
 
  5. To start the W3ACT application use e.g.
      service w3act start
@@ -367,13 +370,14 @@ $     ln -s /etc/init.d/w3act S99w3act
         b. Location for the file that contains the process id of the started application e.g. -Dpidfile.path=/var/run/play.pid
  
  6. To stop the W3ACT application use e.g.
-$     service w3act stop
+    $     service w3act stop
 
 Expected locations for project and for play framework are:
-PROJECT_ROOT=/opt/w3act-1.0
-PLAY_DIR=/etc/default/play-2.2.0
+    $ PROJECT_ROOT=/opt/w3act-1.0
+    $ PLAY_DIR=/etc/default/play-2.2.0
 
-### The logging in a single-line formats with a datestamp per line is definde in play configuration file.
+### Logging
+The logging in a single-line formats with a datestamp per line is definde in play configuration file.
 
 [1]: https://github.com/ukwa/w3act/blob/master/README.md
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
