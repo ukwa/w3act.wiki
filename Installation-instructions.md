@@ -297,7 +297,7 @@ Where w3act in applyDownEvolutions parameter stands for database name.
 
 The RHEL scripts are located in folder conf/sysv. 
 
-### Script create-distribution-package'
+### Script create-distribution-package
 In order to deploy project application into /opt/ folder on RHEL without the need for internet access use 'create-distribution-package' script that documents and supports the use of 'play dist' command in root directory of the project. This script creates RHEL deployment package for W3ACT project with the package structure:
 
     $     sysv
@@ -317,6 +317,7 @@ This script should be executed in a root directory of the project.
 We assume that zip and unzip program is installed and play software is installed in /etc/default/play-2.2.0
 
 Main definitions:
+
     $ PROJECT_NAME=w3act
     $ VERSION="$PROJECT_NAME"-1.0
     $ SOURCES_ZIP="$VERSION".zip
@@ -350,29 +351,37 @@ This script cleans up old configuration files and copies new configuration files
 This SysV init script 'w3act' manages w3act services on RHEL
 
  1. If needed change Linux run level to e.g. 3 use command 
+
     $     init 3 
 
  2. Copy this script from /opt/w3act/sysv/ folder to the /etc/init.d/ folder using command 
+
     $     cp /opt/sysv/w3act /etc/init.d/ 
 
  3. Add rights using command
+
     $    chmod 755 /etc/init.d/w3act
 
  4. Create symlink to the /etc/init.d/w3act script in required /etc/rc5.d level folder e.g. for the level 3 use commands
+
     $     cd /etc/rc3.d
     $     ln -s /etc/init.d/w3act S99w3act
 
  5. To start the W3ACT application use e.g.
-     service w3act start
+
+    $ service w3act start
 
     For application start we provide two parameters:
+
         a. Database name -DapplyDownEvolutions.<databasename>=true e.g. w3act
         b. Location for the file that contains the process id of the started application e.g. -Dpidfile.path=/var/run/play.pid
  
  6. To stop the W3ACT application use e.g.
+
     $     service w3act stop
 
 Expected locations for project and for play framework are:
+
     $ PROJECT_ROOT=/opt/w3act-1.0
     $ PLAY_DIR=/etc/default/play-2.2.0
 
