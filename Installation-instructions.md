@@ -388,6 +388,13 @@ Expected locations for project and for play framework are:
 ### Logging
 The logging in a single-line formats with a datestamp per line is definde in play configuration file.
 
+### Password Encryption
+For password encryption we employ secure hashing with random salt method proposed by Taylor Hornby.
+
+    $ Password Hashing With PBKDF2 (http://crackstation.net/hashing-security.htm).
+    $ Copyright (c) 2013, Taylor Hornby
+    $ All rights reserved.
+
 [1]: https://github.com/ukwa/w3act/blob/master/README.md
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
 [3]: http://www.scala-sbt.org/sbt-native-packager/
