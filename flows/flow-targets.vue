@@ -1,14 +1,14 @@
-<!-- Tufts VUE 3.2.2 concept-map (flow-targets.vue) 2013-11-14 -->
+<!-- Tufts VUE 3.2.2 concept-map (flow-targets.vue) 2013-12-13 -->
 <!-- Tufts VUE: http://vue.tufts.edu/ -->
 <!-- Do Not Remove: VUE mapping @version(1.1) jar:file:/Applications/VUE.app/Contents/VUE.jar!/tufts/vue/resources/lw_mapping_1_1.xml -->
-<!-- Do Not Remove: Saved date Thu Nov 14 15:09:40 GMT 2013 by andy on platform Mac OS X 10.7.5 in JVM 1.6.0_65-b14-462-11M4609 -->
+<!-- Do Not Remove: Saved date Fri Dec 13 16:00:08 GMT 2013 by andy on platform Mac OS X 10.7.5 in JVM 1.6.0_65-b14-462-11M4609 -->
 <!-- Do Not Remove: Saving version @(#)VUE: built May 23 2013 at 2146 by tomadm on Linux 2.6.18-348.2.1.el5 i386 JVM 1.7.0_21-b11(bits=32) -->
 <?xml version="1.0" encoding="US-ASCII"?>
 <LW-MAP xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="none" ID="0" label="flow-targets.vue"
     created="1384436003088" x="0.0" y="0.0" width="1.4E-45"
     height="1.4E-45" strokeWidth="0.0" autoSized="false">
-    <resource referenceCreated="1384441780947"
+    <resource referenceCreated="1386950408817" size="24560"
         spec="/Users/andy/Documents/workspace/w3act.wiki/flows/flow-targets.vue"
         type="1" xsi:type="URLResource">
         <title>flow-targets.vue</title>
@@ -240,40 +240,7 @@
         <ID1 xsi:type="node">21</ID1>
         <ID2 xsi:type="node">6</ID2>
     </child>
-    <child ID="24" label="Request Permissions" layerID="1"
-        created="1384440844344" x="978.0" y="-59.0" width="127.0"
-        height="22.0" strokeWidth="1.0" autoSized="true" xsi:type="node">
-        <fillColor>#EEEEEE</fillColor>
-        <strokeColor>#000000</strokeColor>
-        <textColor>#000000</textColor>
-        <font>Arial-plain-12</font>
-        <URIString>http://vue.tufts.edu/rdf/resource/57280d11c0a8000d01f15f7fb8149177</URIString>
-        <shape xsi:type="rectangle"/>
-    </child>
-    <child ID="25" label="[request open license]" layerID="1"
-        created="1384440881901" x="988.25" y="-107.5" width="107.0"
-        height="49.0" strokeWidth="1.0" autoSized="false"
-        controlCount="0" arrowState="2" xsi:type="link">
-        <strokeColor>#404040</strokeColor>
-        <textColor>#404040</textColor>
-        <font>Arial-plain-11</font>
-        <URIString>http://vue.tufts.edu/rdf/resource/57280d11c0a8000d01f15f7f7325ecb9</URIString>
-        <point1 x="1041.9214" y="-107.0"/>
-        <point2 x="1041.5786" y="-59.0"/>
-        <ID1 xsi:type="node">26</ID1>
-        <ID2 xsi:type="node">24</ID2>
-    </child>
-    <child ID="26" label="View Target" layerID="1"
-        created="1384440936427" x="1004.0" y="-129.0" width="76.0"
-        height="22.0" strokeWidth="1.0" autoSized="true" xsi:type="node">
-        <fillColor>#FEFEC9</fillColor>
-        <strokeColor>#000000</strokeColor>
-        <textColor>#000000</textColor>
-        <font>Arial-plain-12</font>
-        <URIString>http://vue.tufts.edu/rdf/resource/57280d12c0a8000d01f15f7ffdd7fb8a</URIString>
-        <shape arcwidth="20.0" archeight="20.0" xsi:type="roundRect"/>
-    </child>
-    <child ID="27" label="Core Usage Workflow" layerID="1"
+    <child ID="27" label="Targets Workflow" layerID="1"
         created="1384440950907" x="169.0" y="-164.0" width="150.0"
         height="33.0" strokeWidth="0.0" autoSized="false" xsi:type="text">
         <strokeColor>#404040</strokeColor>
@@ -294,12 +261,12 @@
   &lt;/head&gt;
   &lt;body&gt;
     &lt;p color="#000000" style="color: #000000"&gt;
-      &lt;font style="font-size:14;"&gt;Core Usage Workflow&lt;/font&gt;
+      &lt;font style="font-size:14;"&gt;Targets Workflow&lt;/font&gt;
     &lt;/p&gt;
   &lt;/body&gt;
 &lt;/html&gt;
 </richText>
-        <label>Core Usage Workflow</label>
+        <label>Targets Workflow</label>
     </child>
     <child ID="30" label="Wayback Endpoints" layerID="1"
         created="1384441205647" x="366.0" y="-153.5" width="147.0"

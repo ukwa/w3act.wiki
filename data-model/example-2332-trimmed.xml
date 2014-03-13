@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<node>
+  <body/>
+  <field_scope>root</field_scope>
+  <field_url>
+    <item>
+      <url>
+http://www.instituteforgovernment.org.uk/blog/4634/policy-post-mortem-understanding-what-went-wrong-with-the-health-and-social-care-act/
+</url>
+    </item>
+  </field_url>
+  <field_depth>capped</field_depth>
+  <field_subject resource="taxonomy_term" id="13">http://www.webarchive.org.uk/act/taxonomy_term/13</field_subject>
+  <field_via_correspondence/>
+  <field_uk_postal_address>1</field_uk_postal_address>
+  <field_uk_hosting>1</field_uk_hosting><!-- ??? -->
+  <field_description/>
+  <field_uk_postal_address_url>
+    <url>
+http://www.instituteforgovernment.org.uk/contact-us
+</url>
+  </field_uk_postal_address_url>
+  <field_nominating_organisation resource="node" id="101">http://www.webarchive.org.uk/act/node/101</field_nominating_organisation>
+  <field_crawl_frequency>domaincrawl</field_crawl_frequency>
+  <field_uk_domain>Yes</field_uk_domain>
+  <field_license/>
+  <field_crawl_permission/>
+  <field_collection_categories>
+    <item resource="taxonomy_term" id="24">http://www.webarchive.org.uk/act/taxonomy_term/24</item>
+    <item resource="taxonomy_term" id="25">http://www.webarchive.org.uk/act/taxonomy_term/25</item>
+    <item resource="taxonomy_term" id="146">http://www.webarchive.org.uk/act/taxonomy_term/146</item>
+  </field_collection_categories>
+  <field_special_dispensation/>
+  <field_notes/>
+  <field_uk_geoip>Yes</field_uk_geoip>
+  <field_professional_judgement/>
+  <nid>2332</nid>
+  <vid>4914</vid><!-- ??? -->
+  <title>
+"Institute of Government: Policy post mortem: understanding what went wrong with the health and social care act "
+</title>
+  <created>1368432770</created>
+  <changed>1375215534</changed>
+  <author resource="user" id="190">http://www.webarchive.org.uk/act/user/190</author>
+  <log/>
+</node>
