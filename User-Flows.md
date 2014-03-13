@@ -20,8 +20,8 @@ This page allows the user to look up a URL in a way that is compatible with a bo
 From here, they can find out:
 
 * If the URI, or a closely related URI (e.g. same domain), already has an entry in ACT.
-* If the URI has been crawled (hook into Monitrix - see [[Data sources]]).
-* If the URI is available from any of the Wayback instances (i.e. hooks to Wayback API - see [[Data sources]]).
+* If the URI has been crawled (hook into Monitrix - see [[Technical architecture]]).
+* If the URI is available from any of the Wayback instances (i.e. hooks to Wayback API - see [[Technical architecture]]).
 
 What this page should also do, but does not do yet:
 
@@ -71,7 +71,7 @@ TBA
 ## Viewing A Target ##
 This should use the same layout as the editor, but with static labels instead of form elements.
 
-Beneath the tabbed pane, the current set of known Instances of this Target should be shown. The system should check the known [Wayback endpoints](Data sources) whenever a Target page is viewed, and update the list of known Instances based on the currently available data.
+Beneath the tabbed pane, the current set of known Instances of this Target should be shown. The system should check the known [Wayback endpoints](Technical architecture) whenever a Target page is viewed, and update the list of known Instances based on the currently available data.
 
 ## Viewing An Instance ##
 As indicated above, a summary of an Instance may be viewed inline (within the Target page).

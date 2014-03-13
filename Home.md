@@ -8,7 +8,7 @@ Usage:
 
 Implementation:
 * [[Data model]]
-* [[Data sources]]
+* [[Technical architecture]]
 
 Outputs:
 * [[Crawl feeds]]
