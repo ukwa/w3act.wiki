@@ -80,3 +80,5 @@ For any given Target, the w3act interface should provide a link to the Mementos 
 ### Monitrix ###
 Once [Monitrix]() is in production, and able to cope with our entire crawl history, w3act should at least provide direct links to the crawl information related to a given Target. The longer term goal would be to pull that information in automatically and augment the various w3act pages and reports with useful crawl-level information.
 
+### UKWA Publisher Feeds ###
+TBA? Feeds of Instances and Targets OK to publish, to populate UKWA.
