@@ -51,7 +51,22 @@ where frequency can also be 'all', and/or we supply a list of frequencies in mac
     /targets/export/frequencies
 
 
-[More API details here, including examples.]
+[More API details here, including better examples.]
+
+POST
+
+    [{
+        "name":"Nom1",
+        "title":null,
+        "website_url":null,
+        "email":null,
+        "tel":null,
+        "address":null,
+        "nominated_website_owner":null,
+        "justification":null,
+        "notes":"dfdfed",
+        "nomination_date":null
+    }]
 
 
 ### New Instance API ###
