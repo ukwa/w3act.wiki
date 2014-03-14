@@ -21,7 +21,7 @@ Targets, but also Instances.
 ### UKWA Nominations ###
 To completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API where nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
 
-[API Details TBA]
+[API Details TBA, including example JSON and curl command]
 
 ### Crawl Feeds ###
 The primary way w3act drives the crawl is via a set of crawl feeds that are used to drive the crawlers. Critically, these feeds must only contain Targets for which we have permission to crawl. Furthermore, to ensure material is stored appropriately, we need separate feeds for Legal Deposition and By Permission crawls.
@@ -36,22 +36,30 @@ For By Permission Targets
 
     /targets/export/by/{frequency}
 
-where frequency can also be 'all'.
+where frequency can also be 'all', and/or we supply a list of frequencies in machine readable format:
+
+    /targets/export/frequencies
+
+
 
 ### New Instance API ###
 At the end of a successful crawl, the crawl system will attempt to inform w3act that there is a new instance of a given target available.
 
+[API Details TBA, including example JSON and curl command]
+
+
 ### QA Wayback ###
-As data is collected via our various crawls, instances of individual sites and resources become available via our internal Wayback service before they appear anywhere else, so that the results of the crawl can be checked. This QA Wayback service is a critical integration point for w3act, as the Wayback system provides the information it needs in order to populate the Instances of the Target sites.
+As data is collected via our various crawls, snapshots of individual sites and resources become available via our internal Wayback service before they appear anywhere else. This QA Wayback service is a critical integration point for w3act, as the Wayback system helps w3act to provide the user with the information they need in order to populate the Instances of the Target sites from the domain crawls.
 
 The Target page in w3act should also allow the user to see what copies are available, and promote them to Instances.
 
 ...[TBC]... Including Wayback XML API details, e.g. http://www.webarchive.org.uk/wayback/archive/xmlquery.jsp?url=http://www.google.co.uk see http://wwwoh-access.archive.org/wwwoh/waybackapi.htm
 
-## Linking out ##
-As well as the data sources outlined above, w3act links out to other systems so that users can explore them (but without w3act being involved).
+### UKWA Wayback ###
+Similar to the integration with the QA Wayback, the w3act interface should check what snapshots are available via the public Wayback interface. It should highlight those that have been promoted for publishing, but are not available (yet), and highlight those that are public but are unknown to w3act or known but not marked for publishing.
 
-* The Other Wayback Instances
-* Mementos
+## Mementos ##
+For any given Target, the w3act interface should provide a link to the Mementos search interface for that item, e.g.
 
+    http://www.webarchive.org.uk/mementos/search/http://example.com
 
