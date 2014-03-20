@@ -386,7 +386,7 @@ Expected locations for project and for play framework are:
     $ PLAY_DIR=/etc/default/play-2.2.0
 
 ### Logging
-The logging in a single-line formats with a datestamp per line is definde in play configuration file.
+The logging in a single-line formats with a datestamp per line is defined in play configuration file.
 
 ### Password Encryption
 For password encryption we employ secure hashing with random salt method proposed by Taylor Hornby.
@@ -394,6 +394,9 @@ For password encryption we employ secure hashing with random salt method propose
     $ Password Hashing With PBKDF2 (http://crackstation.net/hashing-security.htm).
     $ Copyright (c) 2013, Taylor Hornby
     $ All rights reserved.
+
+### Git version retrieval
+For Linux 'get-last-version.sh' should be executed at the beginning of deployment. This will create a file 'last-version.txt' in a root of the project. The About page will retrieve the last version from this file.
 
 [1]: https://github.com/ukwa/w3act/blob/master/README.md
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
