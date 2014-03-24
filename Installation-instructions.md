@@ -398,6 +398,37 @@ For password encryption we employ secure hashing with random salt method propose
 ### Git version retrieval
 For Linux 'get-last-version.sh' should be executed at the beginning of deployment. This will create a file 'last-version.txt' in a root of the project. The About page will retrieve the last version from this file.
 
+
+
+### Troubleshooting
+#### Problem: console prints only a few info messages and drupal data is not imported into local database
+possible cause: path in cleanup.bat to PostgreSQL\9.3\bin\psql may be wrong
+this necessary modification is currently missing in installation instructions
+
+#### Problem: Console reports the following Excption:
+java.net.UnknownHostException: www.webarchive.org.uk
+
+possible cause: Login information in conf/w3act.properties is not correct
+
+drupal_user=...
+drupal_password=...
+
+After correcting the login information it may be necessary to wait 30 minutes before another attempt to login can succeed.
+
+#### Problem: Browser reports:
+Configuration error
+Cannot connect to database [default]
+
+possible causes:
+- database user name or password does not match with information from conf/application.conf
+- database w3act does not exist or is not owned by the database given in conf/application.conf
+
+#### Problem: Browser reports:
+Unexpected exception
+NoSuchElementException: key not found: SOURCE
+
+solution: This is a problem rooted in the play framework. Stop the server and start it again.
+
 [1]: https://github.com/ukwa/w3act/blob/master/README.md
 [2]: http://www.playframework.com/documentation/2.2.x/ProductionDist
 [3]: http://www.scala-sbt.org/sbt-native-packager/
