@@ -401,7 +401,7 @@ For Linux 'get-last-version.sh' should be executed at the beginning of deploymen
 
 
 ### Troubleshooting
-#### Problem: console prints only a few info messages and drupal data is not imported into local database
+#### Problem: Console prints only a few info messages and drupal data is not imported into local database
 possible cause: path in cleanup.bat to PostgreSQL\9.3\bin\psql may be wrong
 this necessary modification is currently missing in installation instructions
 
