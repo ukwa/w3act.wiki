@@ -1,4 +1,3 @@
-
 * [Introduction](#wiki-introduction)
 * [Internal Architecture](#wiki-internal-architecture)
 * [System Integration](#wiki-system-integration)
@@ -27,7 +26,20 @@ The following data-types should be migrated over:
 * Organisations
 * Categories
 * Users
-* [TBA Any missing items?]
+* Subjects
+* Licences
+* Quality Issues
+
+The following data-types can be defined in configuration files of w3act:
+
+* Users
+* Roles
+* Permissions
+* Organisations
+* Tags
+* Flags
+* Contact Persons
+* Email Templates
 
 ### UKWA Nominations ###
 To completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API where nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
