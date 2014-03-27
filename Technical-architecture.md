@@ -17,7 +17,7 @@ For password encryption we employ secure hashing with random salt method propose
 
 ## System Integration ##
 
-The main goal of w3act application is to archived data in form of targets (URLs). The main part of these data is imported from the Drupal by application start. The second part can be added also by application start from configuration files with .YML extension. New data can be added by running application. Here, we cover the data that w3act consumes or provides, as illustrated below.
+The main goal of w3act application is a management of the archived data in form of targets (URLs). The main part of these data is imported from the Drupal by application start. The second part can be added also by application start from configuration files with .YML extension. New data can be added by running application. Here, we cover the data that w3act consumes or provides, as illustrated below.
 
 ![Integration Architecture](https://raw.github.com/wiki/ukwa/w3act/flows/IntegrationArch.png)
 
