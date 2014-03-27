@@ -41,6 +41,7 @@ The following data-types can be defined in configuration files of w3act:
 * Roles
 * Permissions
 * Organisations
+* Taxonomies
 * Tags
 * Flags
 * Contact Persons
