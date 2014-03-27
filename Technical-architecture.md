@@ -8,11 +8,16 @@ As part of the [user workflows](User Flows), w3act links to or calls out to a nu
 
 
 ## Internal Architecture ##
-Outline of overall architecture of w3act, as a Play app running on PostgreSQL.
+
+The w3act is a Play Framework (v2.2.0) application developed in Java (JDK 7) and running on PostgreSQL database (v9.3.1). This application can be run on both Windows and Linux operational systems. The w3act makes use of 3rd party libraries. One of them is a pre-packaged Maxmind GeoIP2 database (v0.7.0) that provides location information like country for the given IP address. Another library is a Whois service (v1.7.9). Whois lookup is a pre-packaged service for mapping between domain name and country. This service is based on JRuby (v1.7.9) scripts and whois gem (v3.4.2.2). For presentation in Web Browser application employs Bootstrap (v3.0.0) and JQuery (v1.4.2) modules. 
+
+For email sending we use javax.mail package. Main projects configurations for email and Drupal access are defined in w3act.properties file.   
+
+For password encryption we employ secure hashing with random salt method proposed by Taylor Hornby.
 
 ## System Integration ##
 
-Here, we cover the data that w3act consumes or provides, as illustrated below.
+The main goal of w3act application is to archived data in form of targets (URLs). The main part of these data is imported from the Drupal by application start. The second part can be added also by application start from configuration files with .YML extension. New data can be added by running application. Here, we cover the data that w3act consumes or provides, as illustrated below.
 
 ![Integration Architecture](https://raw.github.com/wiki/ukwa/w3act/flows/IntegrationArch.png)
 
