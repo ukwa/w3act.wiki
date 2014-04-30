@@ -50,7 +50,7 @@ The following data-types can be defined in configuration files of w3act:
 ### UKWA Nominations ###
 To completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API where nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
 
-[API Details TBA, including example JSON and curl command]
+AIT: API Details TBA, including example JSON and curl command
 
 
 ### Crawl Feeds ###
@@ -69,7 +69,7 @@ where frequency can also be 'all', and/or we supply a list of frequencies in mac
     /targets/export/frequencies
 
 
-[More API details here, including better examples.]
+AIT: Check and update API details here, including better examples.
 
 POST
 
@@ -90,7 +90,7 @@ POST
 ### New Instance API ###
 At the end of a successful crawl, the crawl system will attempt to inform w3act that there is a new instance of a given target available.
 
-[API Details TBA, including example JSON and curl command]
+AIT: API Details TBA, including example JSON and curl command.
 
 
 ### QA Wayback ###
@@ -100,7 +100,7 @@ The Target page in w3act should also allow the user to see what copies are avail
 
 #### The Wayback API ####
 
-...[TBC]... Including Wayback XML API details, e.g. http://www.webarchive.org.uk/wayback/archive/xmlquery.jsp?url=http://www.google.co.uk see http://wwwoh-access.archive.org/wwwoh/waybackapi.htm
+Including Wayback XML API details, e.g. http://www.webarchive.org.uk/wayback/archive/xmlquery.jsp?url=http://www.google.co.uk see http://wwwoh-access.archive.org/wwwoh/waybackapi.htm
 
 ### UKWA Wayback ###
 Similar to the integration with the QA Wayback, the w3act interface should check what snapshots are available via the public Wayback interface. It should highlight those that have been promoted for publishing, but are not available (yet), and highlight those that are public but are unknown to w3act or known but not marked for publishing.
@@ -111,7 +111,7 @@ For any given Target, the w3act interface should provide a link to the Mementos 
     http://www.webarchive.org.uk/mementos/search/http://example.com
 
 ### Monitrix ###
-Once [Monitrix]() is in production, and able to cope with our entire crawl history, w3act should at least provide direct links to the crawl information related to a given Target. The longer term goal would be to pull that information in automatically and augment the various w3act pages and reports with useful crawl-level information.
+Once [Monitrix](/ukwa/monitrix) is in production, and able to cope with our entire crawl history, w3act should at least provide direct links to the crawl information related to a given Target. The longer term goal would be to pull that information in automatically and augment the various w3act pages and reports with useful crawl-level information.
 
 ### UKWA Publisher Feeds ###
-TBA? Feeds of Instances and Targets OK to publish, to populate UKWA.
+Feeds of Instances and Targets that are OK to publish, to populate UKWA.
