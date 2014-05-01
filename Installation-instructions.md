@@ -83,6 +83,7 @@ Configuration settings for e-mail sending via SMTP is required. That should be d
     # password=1234             // The password for SMTP connection
     # from=archive@domain.com   // The e-mail address of the sender
     # port=25                   // The port for SMTP connection
+    # server_name=www.webarchive.org.uk // The server name e.g. for crawl permission request
 
 The file EmailHelper should not be submitted to Github.
 
