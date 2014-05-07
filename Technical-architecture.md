@@ -105,8 +105,29 @@ POST
 ### New Instance API ###
 At the end of a successful crawl, the crawl system will attempt to inform w3act that there is a new instance of a given target available.
 
-AIT: API Details TBA, including example JSON and curl command.
+The link to the instance in QA Wayback has following form
 
+    opera.bl.uk:8080/wayback/*/<URL>
+
+where URL is a search site URL e.g. opera.bl.uk:8080/wayback/*/http://www.1001inventions.com/
+
+The link to the instance in Open UK Webarchive has following form
+
+    http://www.webarchive.org.uk/wayback/archive/*/<URL>
+
+where URL is a search site URL e.g. http://www.webarchive.org.uk/wayback/archive/*/http://www.1001inventions.com/
+
+The link to the instance in other webarchives has following form
+
+    www.webarchive.org.uk/mementos/search/<URL>
+
+where URL is a search site URL e.g. www.webarchive.org.uk/mementos/search/http://www.1001inventions.com/
+
+The link to the live site
+
+    <URL>
+
+where URL is a search site URL e.g. http://www.1001inventions.com/
 
 ### QA Wayback ###
 As data is collected via our various crawls, snapshots of individual sites and resources become available via our internal Wayback service before they appear anywhere else. This QA Wayback service is a critical integration point for w3act, as the Wayback system helps w3act to provide the user with the information they need in order to populate the Instances of the Target sites from the domain crawls.
