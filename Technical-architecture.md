@@ -54,7 +54,7 @@ Nomination API can be used from Internet browser like Firefox:
 
     http://<servername>/actdev/ukwa/nominationform
 
-where <servername> could be e.g. www.webarchive.org.uk.
+where "servername" could be e.g. www.webarchive.org.uk.
 
 Or by means of the POST method:
 
