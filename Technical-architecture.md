@@ -50,7 +50,22 @@ The following data-types can be defined in configuration files of w3act:
 ### UKWA Nominations ###
 To completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API where nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
 
-AIT: API Details TBA, including example JSON and curl command
+Nomination API can be used from Internet browser like Firefox:
+
+http://<servername>/actdev/ukwa/nominationform
+
+where <servername> could be e.g. www.webarchive.org.uk.
+
+Or by means of the POST method:
+
+http://<servername>/actdev/ukwa/nominations/load/json 
+
+The response should look like: {"status":"OK","message":"Nomination Nomination Test Name"}
+
+The curl command and associated JSON example for nomination is:
+
+curl --header "Content-type: application/json" --request POST --data '[{"id":5588938485188769491,"url":"act-5588938485188769491","name":"Test Nomination","title":"Nomination Test title","website_url":"http://www.webarchive.org.uk/00","email":max.mustermann@domain.uk,"tel":null,"address":"Library street 1","nominated_website_owner":null,"justification":null
+,"notes":"This is a test nomination object","nomination_date":null}]' http://<servername>/actdev/nominations/load
 
 
 ### Crawl Feeds ###
