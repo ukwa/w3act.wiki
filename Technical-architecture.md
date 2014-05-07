@@ -52,21 +52,22 @@ To completely replace the existing Selection and Permissions Tool, w3act provide
 
 Nomination API can be used from Internet browser like Firefox:
 
-http://<servername>/actdev/ukwa/nominationform
+    http://<servername>/actdev/ukwa/nominationform
 
 where <servername> could be e.g. www.webarchive.org.uk.
 
 Or by means of the POST method:
 
-http://<servername>/actdev/ukwa/nominations/load/json 
+    http://<servername>/actdev/ukwa/nominations/load/json 
 
-The response should look like: {"status":"OK","message":"Nomination Nomination Test Name"}
+The response should look like: 
+
+    {"status":"OK","message":"Nomination Nomination Test Name"}
 
 The curl command and associated JSON example for nomination is:
 
-curl --header "Content-type: application/json" --request POST --data '[{"id":5588938485188769491,"url":"act-5588938485188769491","name":"Test Nomination","title":"Nomination Test title","website_url":"http://www.webarchive.org.uk/00","email":max.mustermann@domain.uk,"tel":null,"address":"Library street 1","nominated_website_owner":null,"justification":null
+    curl --header "Content-type: application/json" --request POST --data '[{"id":5588938485188769491,"url":"act-5588938485188769491","name":"Test Nomination","title":"Nomination Test title","website_url":"http://www.webarchive.org.uk/00","email":max.mustermann@domain.uk,"tel":null,"address":"Library street 1","nominated_website_owner":null,"justification":null
 ,"notes":"This is a test nomination object","nomination_date":null}]' http://<servername>/actdev/nominations/load
-
 
 ### Crawl Feeds ###
 The primary way w3act drives the crawl is via a set of crawl feeds that are used to drive the crawlers. Critically, these feeds must only contain Targets for which we have permission to crawl. Furthermore, to ensure material is stored appropriately, we need separate feeds for Legal Deposition and By Permission crawls.
