@@ -4,14 +4,18 @@ A critical aspect of w3act is to decide whether a given URL is in scope. In part
 
 A Target is in scope if any of the following statements is true:
 
-* Under Legal Deposit:
-    * All URLs for this Target meet at least one of the following automated criteria:
+* Under Legal Deposit, all URLs for this Target meet at least one of the following criteria:
+    * UK Web Domain:
         * The authority of the URI (i.e. the hostname) end with '.uk'.
+    * UK Hosting:
         * The IP address associated with the URI is geo-located in the UK (using [this GeoIP2 database](http://dev.maxmind.com/geoip/geoip2/downloadable/#MaxMind_APIs), in a manner similar to [our H3 GeoIP module](https://github.com/ukwa/bl-heritrix-modules/blob/master/src/main/java/uk/bl/wap/modules/deciderules/ExternalGeoLookup.java)).
-    * The Target is known to be hosted in the UK (manual boolean field).
-    * The Target features an page that specified a UK postal address (a manual boolean field plus a text field to hold a specific URL that contains the address).
-    * The Target is known to be a UK publication, according to correspondence with a curator (a manual boolean field plus a text field to hold details of the correspondence).
-   * The Target is known to be a UK publication, in the professional judgement of a curator (a manual boolean field plus a text field to hold the justification).
+        * DEPRECATED: The Target is known to be hosted in the UK (manual boolean field).
+    * UK Postal Address:
+        * The Target features an page that specified a UK postal address (a manual boolean field plus a text field to hold a specific URL that contains the address).
+    * UK Publication (via Correspondence):
+        * The Target is known to be a UK publication, according to correspondence with a curator (a manual boolean field plus a text field to hold details of the correspondence).
+    * UK Publication (via Professional Judgement):
+        * The Target is known to be a UK publication, in the professional judgement of a curator (a manual boolean field plus a text field to hold the justification).
 * or by permission:
     * The Target is one for which we have a license that gives us permission to crawl the site (and make it available), even if the Target does not fall under any Legal Deposit criteria.
 
