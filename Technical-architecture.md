@@ -77,7 +77,7 @@ For Legal Deposit Targets
 
 e.g. www.webarchive.org.uk/actdev/targets/export/ld/annual where frequency has value 'annual'. This request provides a list of JSON objects in response.
 
-      {
+    {
     "nid":653,
     "value":"",
     "summary":"",
