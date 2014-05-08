@@ -85,7 +85,14 @@ Configuration settings for e-mail sending via SMTP is required. That should be d
     # port=25                   // The port for SMTP connection
     # server_name=www.webarchive.org.uk // The server name e.g. for crawl permission request
 
-The file EmailHelper should not be submitted to Github.
+### Archiving via rabbitMQ
+The configuration settings for queue endpoint for rabbitMQ library should be done in the project configuration file 'w3act.properties".
+
+    # queue_host=www.webarchive.org.uk
+    # queue_port=5762
+    # queue_name=w3actqueue
+    # routing_key=w3actroutingkey
+    # exchange_name=w3actexchange
 
 ## Setting up a development instance
 To create a development instance of your application clone data sources from Github repository:
