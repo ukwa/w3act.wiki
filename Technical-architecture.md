@@ -192,8 +192,6 @@ For By Permission Targets
 
 where frequency can also be 'all', and/or we supply a list of frequencies in machine readable format:
 
-    /targets/export/frequencies
-
 ### New Instance API ###
 At the end of a successful crawl, the crawl system will attempt to inform w3act that there is a new instance of a given target available.
 
