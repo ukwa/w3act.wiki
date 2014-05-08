@@ -68,6 +68,23 @@ The curl command and associated JSON example for nomination is:
 
     curl --header "Content-type: application/json" --request POST --data '[{"id":5588938485188769491,"url":"act-5588938485188769491","name":"Nomination Test Name","title":"Nomination Test title","website_url":"http://www.webarchive.org.uk/00","email":max.mustermann@domain.uk,"tel":null,"address":"Library street 1","nominated_website_owner":null,"justification":null,"notes":"This is a test nomination object","nomination_date":null}]' http://<servername>/actdev/nominations/load
 
+A sample JSON object for nomination 
+
+    [{
+        "id":5588938485188769491,
+        "url":"act-5588938485188769491",
+        "name":"Nomination Test Name",
+        "title":"Nomination Test title",
+        "website_url":"http://www.webarchive.org.uk/00",
+        "email":max.mustermann@domain.uk,
+        "tel":null,
+        "address":"Library street 1",
+        "nominated_website_owner":null,
+        "justification":null,
+        "notes":"This is a test nomination object",
+        "nomination_date":null
+    }]
+
 ### Crawl Feeds ###
 The primary way w3act drives the crawl is via a set of crawl feeds that are used to drive the crawlers. Critically, these feeds must only contain Targets for which we have permission to crawl. Furthermore, to ensure material is stored appropriately, we need separate feeds for Legal Deposition and By Permission crawls.
 
@@ -176,25 +193,6 @@ For By Permission Targets
 where frequency can also be 'all', and/or we supply a list of frequencies in machine readable format:
 
     /targets/export/frequencies
-
-
-AIT: Check and update API details here, including better examples.
-
-POST
-
-    [{
-        "name":"Nom1",
-        "title":null,
-        "website_url":null,
-        "email":null,
-        "tel":null,
-        "address":null,
-        "nominated_website_owner":null,
-        "justification":null,
-        "notes":"dfdfed",
-        "nomination_date":null
-    }]
-
 
 ### New Instance API ###
 At the end of a successful crawl, the crawl system will attempt to inform w3act that there is a new instance of a given target available.
