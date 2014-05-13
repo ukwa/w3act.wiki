@@ -48,9 +48,9 @@ The following data-types can be defined in configuration files of w3act:
 * Email Templates
 
 ### UKWA Nominations ###
-To completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API where nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
+In order to completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API to which nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
 
-Nomination API can be used from Internet browser like Firefox:
+The Nomination API can be used from Internet browser like Firefox:
 
     http://<servername>/actdev/ukwa/nominationform
 
@@ -64,11 +64,11 @@ The response should look like:
 
     {"status":"OK","message":"Nomination Test Name"}
 
-The curl command and associated JSON example for nomination is:
+A curl command and associated JSON for an example nomination is:
 
     curl --header "Content-type: application/json" --request POST --data '[{"id":5588938485188769491,"url":"act-5588938485188769491","name":"Nomination Test Name","title":"Nomination Test title","website_url":"http://www.webarchive.org.uk/00","email":max.mustermann@domain.uk,"tel":null,"address":"Library street 1","nominated_website_owner":null,"justification":null,"notes":"This is a test nomination object","nomination_date":null}]' http://<servername>/actdev/nominations/load
 
-A sample JSON object for nomination 
+A sample JSON object for nomination:
 
     [{
         "id":5588938485188769491,
@@ -86,7 +86,7 @@ A sample JSON object for nomination
     }]
 
 ### Crawl Feeds ###
-The primary way w3act drives the crawl is via a set of crawl feeds that are used to drive the crawlers. Critically, these feeds must only contain Targets for which we have permission to crawl. Furthermore, to ensure material is stored appropriately, we need separate feeds for Legal Deposition and By Permission crawls.
+The primary way w3act affects the crawl is through a set of crawl feeds that are used to drive the crawlers. Critically, these feeds must only contain Targets for which we have permission to crawl. Furthermore, in order to ensure that material is stored appropriately, we require separate feeds for Legal Deposition and By Permission crawls.
 
 For Legal Deposit Targets
 
@@ -237,7 +237,7 @@ For any given Target, the w3act interface should provide a link to the Mementos 
     http://www.webarchive.org.uk/mementos/search/http://example.com
 
 ### Monitrix ###
-Once [Monitrix](/ukwa/monitrix) is in production, and able to cope with our entire crawl history, w3act should at least provide direct links to the crawl information related to a given Target. The longer term goal would be to pull that information in automatically and augment the various w3act pages and reports with useful crawl-level information.
+Once [Monitrix](/ukwa/monitrix) is in production and able to cope with our entire crawl history, w3act should at least provide direct links to the crawl information related to a given Target. The longer term goal would be to pull that information in automatically and augment the various w3act pages and reports with useful crawl-level information.
 
 ### UKWA Publisher Feeds ###
 Feeds of Instances and Targets that are OK to publish, to populate UKWA.
