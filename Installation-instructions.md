@@ -200,7 +200,7 @@ or one of the required scripts:
     # ./cleanup.sh - to remove previous compiled code and DB data
     # ./cleanup-evolutions.sh - to remove the evolution DB table creation/destruction SQL
 
-## Setting up a test instance
+## Testing
 
 For testing use command:
 
@@ -216,7 +216,7 @@ Various tests are implemented in this project and can be found in the test/ dire
  
 ## Setting up a production instance
 
-In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you can make import of conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions ("-DapplyDownEvolutions.<database>=true") that are required to start production application. It is important for production mode to have evolution scripts for database before start e.g. \w3act\conf\evolutions\default\1.sql
+In order to separate your development application from production mode you can create a configuration file for production mode e.g. conf/prod.conf. In this file you import values from conf/application.conf and overwrite fields that should be different in production mode e.g. database name or flag for evolutions ("-DapplyDownEvolutions.<database>=true") that are required to start the production application. It is important for the production mode to have the database evolution scripts before starting e.g. \w3act\conf\evolutions\default\1.sql
 
     # include "application.conf"
 
@@ -226,7 +226,7 @@ In order to separate your development application from production mode you can c
 
     # applyDownEvolutions.w3act=true
 
-Download the project sources from Github and use stage command to prepare your application to be run in place:
+Download the project sources from Github and use the stage command to prepare your application to be run in place:
 
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
@@ -237,9 +237,9 @@ Use play command if it is in path:
 
 or directly from play installation:
 
-    # /home/ait/Downloads/play-2.2.0/play clean stage
+    # /home/ait/Downloads/play-2.2.1/play clean stage
 
-This cleans and compiles your application and copies them to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
+This cleans and compiles your application and copies it to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
 Run created script:
 
     # target/universal/stage/bin/w3act -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.conf
@@ -248,7 +248,7 @@ or for Windows:
 
     # target/universal/stage/bin/w3actprod.bat
 
-When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf that essentially means the same and looks up in conf/ directory of the project for given file. Third possibility would be to use e.g. "-Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf" but then you have to provide this URL.
+When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf, which essentially means the same and looks in the conf/ directory of the project for the given file. A third possibility would be to use e.g. "-Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf" but then you must provide this URL.
 
 ### Logging configuration
 
@@ -263,7 +263,7 @@ There are two possibilities. The first one is to configure the logging level usi
     # Logger provided to your application:
     logger.application=DEBUG
 
-Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to conf/ directory of your application. In this file you can specify your logging output e.g. /var/log/w3act.log:
+Another possibility is to use logback configuration. The default configuration file (logger.xml) comes with play in the production mode and defines two appenders, one dispatched to the standard out stream, and the other to the logs/application.log file. If you want to fully customize logback, just create an alternative logback config file called e.g. prod-logger.xml and copy that to the conf/ directory of your application. In this file you can specify your logging output e.g. /var/log/w3act.log:
 
     # <appender name="FILE" class="ch.qos.logback.core.FileAppender">
     #     <file>/var/log/w3act.log</file>
@@ -272,7 +272,7 @@ Another possibility is to use logback configuration. The default configuration f
     #     </encoder>
     # </appender>
 
-Using "-Dlogger.file" property you can specify another logback configuration file to be loaded from the file system. E.g.
+Using the "-Dlogger.file" property you can specify another logback configuration file to be loaded from the file system, e.g.
 
     # target/universal/stage/bin/w3actprod -Dconfig.file=/home/ait/projects/w3act/conf/prod.conf -Dlogger.file=/home/ait/projects/w3act/conf/prod-logger.xml
 
@@ -288,9 +288,9 @@ The Linux you will need to add Unix file permissions. Because when the file is e
     $ unzip target/universal/w3act-1.0.zip
     $ chmod +x /path/to/bin/w3act
 
-Where 'w3act' is a project name. w3act-1.0 directory will be created that contains bin/ folder with start scripts.
+where 'w3act' is a project name. A w3act-1.0 directory will be created that contains a bin/ folder with start scripts.
 
-How to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
+To learn how to create a proper binary distribution, see [Production Configuration][4], [Production Distribution][2] and the [native packager][3]
 
 ### Deploy a binary distribution
 
@@ -322,19 +322,19 @@ The resulting distribution package 'w3act-dist.zip' should contain:
        3. SysV init scripts in folder "sysv/"
 
 This script should be executed in a root directory of the project.
-We assume that zip and unzip program is installed and play software is installed in /etc/default/play-2.2.0
+We assume that zip and unzip program is installed and play software is installed in /etc/default/play-2.2.1
 
 Main definitions:
 
     $ PROJECT_NAME=w3act
     $ VERSION="$PROJECT_NAME"-1.0
     $ SOURCES_ZIP="$VERSION".zip
-    $ PLAY_DIR=/etc/default/play-2.2.0
+    $ PLAY_DIR=/etc/default/play-2.2.1
     $ SOURCE_DIR=target/universal
     $ DIST_ZIP="$PROJECT_NAME"-dist.zip
     $ SYSV_DIR=sysv
 
-In this script we first clean up old distribution package. In a second step we build a binary version of the application in order to deploy it to the server without any dependency on Play itself using 'play dist'. Then we extract created sources ZIP. We add SysV init scripts and create distribution package as a ZIP. This package can be copied to opt folder on RHEL and unzipped there.
+In this script we first clean up the old distribution package. In a second step we build a binary version of the application in order to deploy it to the server without any dependency on Play itself using 'play dist'. Then we extract created sources ZIP. We add the SysV init scripts and create a distribution package as a ZIP. This package can be copied to the opt folder on RHEL and unzipped there.
  
     $ Usage: ./create-deployment-package
 
@@ -358,7 +358,7 @@ This script cleans up old configuration files and copies new configuration files
 ### Script w3act
 This SysV init script 'w3act' manages w3act services on RHEL
 
- 1. If needed change Linux run level to e.g. 3 use command 
+ 1. If it is necessary to change the Linux run level to e.g. 3 use the command 
 
     $     init 3 
 
@@ -410,7 +410,7 @@ For Linux 'get-last-version.sh' should be executed at the beginning of deploymen
 
 ### Troubleshooting
 #### Problem: Console prints only a few info messages and drupal data is not imported into local database
-possible cause: path in cleanup.bat to PostgreSQL\9.3\bin\psql may be wrong and should be adjusted according to the settings on your machine
+possible cause: the path to PostgreSQL\9.3\bin\psql in cleanup.bat may be wrong and should be adjusted according to the settings on your machine
 
 #### Problem: Console reports the following Excption:
 java.net.UnknownHostException: www.webarchive.org.uk
