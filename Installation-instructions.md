@@ -4,25 +4,25 @@ These detailed installation instructions are intended for RHEL6.
 As outlined in the [README][1], w3act requires Java, Play, and by default a PostgreSQL database to connect to.
 
 ### Java
-Our Java installation is manual and uses the Oracle jdk-7u45-linux-x64.tar.gz, which means that our 'java -version' is "build 1.7.0_45-b18". However, it is assumed that any Java v7 JDK is appropriate. This version should be the system default Java service.
+Java installation is carried out manually and uses the Oracle jdk-7u45-linux-x64.tar.gz, which means that our 'java -version' is "build 1.7.0_45-b18". However, it is assumed that any Java v7 JDK is appropriate. This version should be the system default Java service.
 
-Alternatively use following commands:
+Alternatively use the following commands:
 
     # cd /home/ait/Downloads/
     # wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F"    "http://download.oracle.com/otn-pub/java/jdk/7u45-b18/jdk-7u45-linux-x64.tar.gz"
 
-Open java JDK archive:
+Open the java JDK archive:
 
     # tar xzf jdk-7u45-linux-x64.tar.gz\?AuthParam\=1389315645_23d791afdb9b9b12eac71a5702d01ed1 
 
-Set up this java version as a main java version:
+Set up this java version as the main java version:
 
     # alternatives --install /usr/bin/java java /home/ait/Downloads/jdk1.7.0_45/bin/java 2
     # alternatives --config java
     # alternatives --install /usr/bin/java java /home/ait/Downloads/jdk1.7.0_45/bin/java 2
     # alternatives --config java
 
-Check result via java version:
+Check the result via java version:
 
     # java -version
 
@@ -63,20 +63,20 @@ Check that PostgreSQL is running on port 5432:
 
     # netstat -ant | grep 5432
 
-Once PostgreSQL is installed, the user 'training' should be created and then the 'w3act' database created, which user 'training' should be set as owner. Run:
+Once PostgreSQL is installed, the user 'training' should be created and then the 'w3act' database created, for which the 'training' user should be defined as owner. Run:
 
     $ su - postgres -c "createuser --superuser --password training" (set password to 'training')
     $ su - postgres -c "createdb --owner=training --username=training w3act"
     $ su - postgres -c "psql -c 'grant all on database w3act to training' "
 
 ### Maxmind
-There is an extra requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
+There is an additional requirement for this w3act service, which is a Maxmind GeoIP2 database. However, this is pre-packaged in this repository and there is no further configuration required.
 
 ### Whois
-Whois lookup is a service for mapping between domain name and country. It is pre-packaged in this repository in "lib" folder and there is no further configuration required. If necessary, installation guidelines can be found in [README][1].
+Whois lookup is a service for mapping between domain name and country. It is pre-packaged in this repository in the "lib" folder and there is no further configuration required. If necessary, installation guidelines can be found in [README][1].
 
 ### Crawl Permission Request via E-mail
-Configuration settings for e-mail sending via SMTP is required. That should be done in the project configuration file 'w3act.properties". This file supports e-mail configuration and sending. These settings are:
+Configuration settings for sending e-mail via SMTP is required. That should be done in the project configuration file 'w3act.properties". This file supports e-mail configuration and sending. These settings are:
 
     # host=0.0.0.0              // The IP address of SMTP connection
     # user=Domain\\User         // The username for login in SMTP
@@ -86,7 +86,7 @@ Configuration settings for e-mail sending via SMTP is required. That should be d
     # server_name=www.webarchive.org.uk // The server name e.g. for crawl permission request
 
 ### Archiving via rabbitMQ
-The configuration settings for queue endpoint for rabbitMQ library should be done in the project configuration file 'w3act.properties".
+The settings for the queue endpoint for the rabbitMQ library should be defined in the project configuration file 'w3act.properties".
 
     # queue_host=www.webarchive.org.uk
     # queue_port=5762
@@ -95,12 +95,12 @@ The configuration settings for queue endpoint for rabbitMQ library should be don
     # exchange_name=w3actexchange
 
 ## Setting up a development instance
-To create a development instance of your application clone data sources from Github repository:
+In order to create a development instance of the application, clone sources from the Github repository:
 
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
 
-Make necessary amendments in source code if necessary:
+Make amendments to the code if necessary:
     
     # change parameter in configuration files
     # create configuration file for production mode
@@ -111,14 +111,14 @@ Make necessary amendments in source code if necessary:
     # modify flags.yml file for configuration of using predefined list (submitted with default version)
     # modify tags.yml file for configuration of open tags
    
-Modify w3act.properties configuration file parameters (e.g. for Drupal access):
+Modify the w3act.properties configuration file parameters (e.g. for Drupal access):
 
     # drupal_user=username
     # drupal_password=pwd
 
 The file initial-data.yml is a text file that contains data for different database tables like e.g. user table, roles and permissions. 
 
-The installation specific Users should be defined in users.yml file in the manner:
+The installation-specific Users should be defined in users.yml file in the manner:
  
     - !!models.User
         email:             max.mustermann@domain.com
@@ -137,7 +137,7 @@ The file templates.yml is a text file that contains data about different email t
         fromEmail:    my@email.com
         text:         default.txt
 
-where text field comprises a path to the file with a template text.
+where the "text" field defines a path to the file containing the email template text.
 
 The file flags.yml contains predefined list of attention flags:
 
@@ -207,12 +207,12 @@ For testing use command:
     # cd w3act
     # play test
 
-Different kinds of tests are implemented in this project and can be find in test/ directory:
+Various tests are implemented in this project and can be found in the test/ directory:
 
-    # Integration tests a necessary to check content of created internet pages or to start browser. For this task we also employ Selenium WebDriver in order to automatically run in browser different W3ACT pages starting with login page.
-    # Application test employed to evaluate general functionality and HTML page contents.
-    # Models testing is used to test created domain model and it's connection to database.
-    # Additionaly was setup [Travis](https://travis-ci.org/ukwa/w3act/) automated testing combined with Github submissions of this project.
+    # Integration tests are necessary to check content of created internet pages or to start browser. For this task we also employ Selenium WebDriver in order to automatically run  different W3ACT pages in a browser starting with the login page.
+    # Application tests are employed to evaluate general functionality and HTML page contents.
+    # Models testing is used to test the created domain model and its connection to the database.
+    # Additionaly [Travis](https://travis-ci.org/ukwa/w3act/) was setup for automated testing combined with Github submissions of this project.
  
 ## Setting up a production instance
 
