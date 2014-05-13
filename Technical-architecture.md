@@ -9,22 +9,22 @@ As part of the [user workflows](User Flows), w3act links to or invokes a number 
 
 ## Internal Architecture ##
 
-The w3act is a Play Framework (v2.2.0) application developed in Java (JDK 7) and running on a PostgreSQL database (v9.3.1). This application can be run on both Windows and Linux operating systems. The w3act makes use of several 3rd party libraries. One of them is a pre-packaged [Maxmind GeoIP2 database](http://geolite.maxmind.com/download/geoip/database/GeoLite2-City-CSV.zip) (v0.7.0) that provides location information like country for the given IP address. Another library is a [Whois service](https://github.com/ukwa/jruby-whois). Whois lookup is a pre-packaged service for mapping between domain name and country. This service is based on [JRuby (v1.7.9)](http://jruby.org/2013/12/06/jruby-1-7-9.html) scripts and whois gem (v3.4.2.2). For presentation in Web Browser application employs Bootstrap (v3.0.0) and JQuery (v1.4.2) modules. The target archiving is supported by the rabbitMQ Java library (v3.3.1).
+The w3act is a Play Framework (v2.2.0) application developed in Java (JDK 7) and running on a PostgreSQL database (v9.3.1). This application can be run on both Windows and Linux operating systems. The w3act makes use of several 3rd party libraries. One of them is a pre-packaged [Maxmind GeoIP2 database](http://geolite.maxmind.com/download/geoip/database/GeoLite2-City-CSV.zip) (v0.7.0) that provides location information like country for the given IP address. Another library is a [Whois service](https://github.com/ukwa/jruby-whois). Whois lookup is a pre-packaged service for mapping between domain name and country. This service is based on [JRuby (v1.7.9)](http://jruby.org/2013/12/06/jruby-1-7-9.html) scripts and whois gem (v3.4.2.2). For Web Browser styling and presentation the application employs Bootstrap (v3.0.0) and JQuery (v1.4.2) modules. The target archiving is supported by the rabbitMQ Java library (v3.3.1).
 
-For email sending we use javax.mail package. Main projects configurations for email and Drupal access are defined in w3act.properties file.   
+We use the javax.mail package for email integration in the Permissions workflows. Main project configurations for email and Drupal access are defined in w3act.properties file.   
 
-For password encryption we employ secure hashing with random salt method proposed by Taylor Hornby.
+For password encryption we employ a method of secure hashing with random salt [proposed by Taylor Hornby](https://crackstation.net/hashing-security.htm).
 
 ## System Integration ##
 
-The main goal of w3act application is a management of the archived data in form of targets (URLs). The main part of these data is imported from the Drupal by application start. The second part can be added also by application start from configuration files with .YML extension. New data can be added by running application. Here, we cover the data that w3act consumes or provides, as illustrated below.
+The main purpose of the w3act application is the management of archived data in the form of crawl Targets (identified by URLs). The initial data set is imported from the previous ACT prototype (a Drupal site) during the application start. Additional data can be also be added during application start from playframework configuration files with a .YML extension. New data can be added by users with various roles who access the running application. Here, we cover the data that w3act consumes or provides, as illustrated below.
 
 ![Integration Architecture](https://raw.github.com/wiki/ukwa/w3act/flows/IntegrationArch.png)
 
 ### ACT Prototype Legacy Data ###
-The Drupal-based ACT Prototype is the primary source of legacy data. w3act is built to pull the data from that system in order to populate the database. Once w3act can be deployed in production, it will replaced the ACT Prototype.
+The Drupal-based ACT Prototype is the primary source of legacy data. w3act is built to pull the data from that system in order to initially populate the database. Once w3act can be deployed in production, it will replaced the ACT Prototype.
 
-The following data-types should be migrated over:
+The following data-types should be migrated:
 
 * Targets
 * Instances
