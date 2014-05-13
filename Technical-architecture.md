@@ -4,12 +4,12 @@
 
 ## Introduction ##
 
-As part of the [user workflows](User Flows), w3act links to or calls out to a number of existing APIs. It also acts as a data source for other systems, most notably, the web crawlers themselves. This page provides an overview of the high-level technical architecture.
+As part of the [user workflows](User Flows), w3act links to or invokes a number of existing APIs. It also acts as a data source for other systems, most notably the web crawlers themselves. This page provides an overview of the high-level technical architecture.
 
 
 ## Internal Architecture ##
 
-The w3act is a Play Framework (v2.2.0) application developed in Java (JDK 7) and running on PostgreSQL database (v9.3.1). This application can be run on both Windows and Linux operational systems. The w3act makes use of 3rd party libraries. One of them is a pre-packaged Maxmind GeoIP2 database (v0.7.0) that provides location information like country for the given IP address. Another library is a Whois service (v1.7.9). Whois lookup is a pre-packaged service for mapping between domain name and country. This service is based on JRuby (v1.7.9) scripts and whois gem (v3.4.2.2). For presentation in Web Browser application employs Bootstrap (v3.0.0) and JQuery (v1.4.2) modules. The target archiving is supported by rabbitMQ Java library (v3.3.1).
+The w3act is a Play Framework (v2.2.0) application developed in Java (JDK 7) and running on a PostgreSQL database (v9.3.1). This application can be run on both Windows and Linux operating systems. The w3act makes use of several 3rd party libraries. One of them is a pre-packaged [Maxmind GeoIP2 database](http://geolite.maxmind.com/download/geoip/database/GeoLite2-City-CSV.zip) (v0.7.0) that provides location information like country for the given IP address. Another library is a Whois service (v1.7.9). Whois lookup is a pre-packaged service for mapping between domain name and country. This service is based on JRuby (v1.7.9) scripts and whois gem (v3.4.2.2). For presentation in Web Browser application employs Bootstrap (v3.0.0) and JQuery (v1.4.2) modules. The target archiving is supported by rabbitMQ Java library (v3.3.1).
 
 For email sending we use javax.mail package. Main projects configurations for email and Drupal access are defined in w3act.properties file.   
 
