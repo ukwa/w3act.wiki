@@ -200,6 +200,13 @@ or one of the required scripts:
     # ./cleanup.sh - to remove previous compiled code and DB data
     # ./cleanup-evolutions.sh - to remove the evolution DB table creation/destruction SQL
 
+Switching on/off data import
+
+    # application.data.import=true|false
+
+Running data import
+
+    # ./data_import.sh - found in root project
 ## Testing
 
 For testing use command:
