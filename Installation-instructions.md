@@ -257,6 +257,14 @@ or for Windows:
 
 When you are running this script you can specify your configuration file as a parameter. The default is application.conf. For production you could use either –Dconfig.file or if you prefer also -Dconfig.resource=prod.conf, which essentially means the same and looks in the conf/ directory of the project for the given file. A third possibility would be to use e.g. "-Dconfig.url=http://www.webarchive.org.uk/conf/prod.conf" but then you must provide this URL.
 
+Switching on/off data import in application.conf
+
+# application.data.import=true|false
+
+Running data import
+
+# ./data_import.sh - found in root project
+
 ### Logging configuration
 
 There are two possibilities. The first one is to configure the logging level using the logger key in your conf/application.conf file. Play defines a default application logger for your application, which is automatically used when you use the default Logger operations.
