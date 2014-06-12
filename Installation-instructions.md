@@ -259,11 +259,11 @@ When you are running this script you can specify your configuration file as a pa
 
 Switching on/off data import in application.conf
 
-# application.data.import=true|false
+    # application.data.import=true|false
 
 Running data import
 
-# ./data_import.sh - found in root project
+    # ./data_import.sh - found in root project
 
 ### Logging configuration
 
