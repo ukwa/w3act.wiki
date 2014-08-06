@@ -47,6 +47,12 @@ The following data-types can be defined in configuration files of w3act:
 * Contact Persons
 * Email Templates
 
+### Database model ###
+
+The class diagram of the W3ACT database model is presented below. The relations between classes are illustrated by numbers and connection lines. The main classes are depicted by the green background colour. The helping classes are marked by yellow colour and user management classes by the blue colour. Classes 'DCollection', 'Subject', 'License' and 'QA Issue' are derived from the 'Taxonomy' class.
+
+![Database model](https://github.com/ukwa/w3act/tree/fk/doc/data-model/SQL.png)
+
 ### UKWA Nominations ###
 In order to completely replace the existing Selection and Permissions Tool, w3act provides a RESTful API to which nominations received from [the UKWA nominations form](http://www.webarchive.org.uk/ukwa/info/nominate) can be posted.
 
