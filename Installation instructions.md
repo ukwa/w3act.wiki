@@ -120,7 +120,7 @@ The file initial-data.yml is a text file that contains data for different databa
 
 The installation-specific Users with associated Roles should be defined in users.yml file in the manner:
  
-roles:
+  roles:
 
     - !!models.Role        &sys_admin
         name:              sys_admin
@@ -130,7 +130,8 @@ roles:
         name:              archivist
         permissions:       create_user, administer_user, administer_collections
 
-users:    
+  users:   
+ 
     - !!models.User
         email:             max.mustermann@domain.com
         name:              Max Mustermann
