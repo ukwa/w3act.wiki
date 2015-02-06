@@ -277,6 +277,14 @@ Running data import
 
     # ./data_import.sh - found in root project
 
+Setting Wayback URL
+
+    # application.wayback.url="http://www.webarchive.org.uk/wayback/archive/xmlquery.jsp?url="
+
+Switching off importing accounts/user.yml
+
+    # use.accounts=false
+
 ### Logging configuration
 
 There are two possibilities. The first one is to configure the logging level using the logger key in your conf/application.conf file. Play defines a default application logger for your application, which is automatically used when you use the default Logger operations.
