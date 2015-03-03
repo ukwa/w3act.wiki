@@ -65,7 +65,7 @@ Check that PostgreSQL is running on port 5432:
 
 Once PostgreSQL is installed, the user 'training' should be created and then the 'w3act' database created, for which the 'training' user should be defined as owner. Run:
 
-    $ su - postgres -c "createuser --superuser --password training" (set password to 'training')
+    $ su - postgres -c "createuser --superuser training"
     $ su - postgres -c "createdb --owner=training --username=training w3act"
     $ su - postgres -c "psql -c 'grant all on database w3act to training' "
 
@@ -240,8 +240,8 @@ In order to separate your development application from production mode you can c
     # include "application.conf"
 
     # db.default.driver=org.postgresql.Driver
-    # created database 'w3act' with user 'training' and password 'training'
-    # db.default.url="postgres://training:training@127.0.0.1/w3act"
+    # created database 'w3act' with user 'training'
+    # db.default.url="postgres://training:(password)@127.0.0.1/w3act"
 
     # applyDownEvolutions.w3act=true
 
