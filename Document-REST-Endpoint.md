@@ -1,5 +1,3 @@
-# Document REST Endpoint
-
 DDHAPT provides a REST endpoint for adding documents which should be used to update the database according to the crawl results. The HTTP request is defined as:
 
 POST /documents  
