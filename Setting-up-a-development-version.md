@@ -12,10 +12,20 @@ Once you're comfortable with invoking the ```play``` application, you should be 
 
     play run
 
-Currently, this also requires a local PostgreSQL database, but you can create a new configuration file and use the H2 in-memory DB instead.
+Currently, this also requires a local PostgreSQL database, but you can create a new configuration file and use the H2 in-memory DB instead. (TODO we should create one of these and add it to the repo)
 
 At this point, you should be able to make minor bug changes and test them locally.
 
 ## Understanding the W3ACT codebase
 
 You can look at the [README](https://github.com/ukwa/w3act#w3act) and the [wiki](https://github.com/ukwa/w3act/wiki). However, some of the documentation is out of date, so please get in touch if the information you are seeing does not make sense. 
+
+## Tracking development
+
+We use the [GitHub issue tracker](https://github.com/ukwa/w3act/issues), with a series of milestones which are usually managed by [Gil Hoggarth](https://github.com/GilHoggarth).
+
+Note that there are two versions of W3ACT under development - the production 1.x.x branch and the newer 2.x.x 'Document Harvester' branch. The latter is being developed as part of the CP15 project, and will extend W3ACT to watch websites for changes and allow documents from those sites to be catalogued individually. This is important to bear in mind as any data model changes or major code changes need to be coordinated across the two development groups.
+
+## Making changes
+
+For each issue, we create a new branch that contains the fixes. This can be initially developed and tested separately, and them merged into master for final testing.
