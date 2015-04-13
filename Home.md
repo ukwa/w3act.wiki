@@ -1,6 +1,7 @@
 w3act - WWW Annotation & Curation Tool
 --------------------------------------
 Installation:
+* [[Setting up a development version]]
 * [[Installation Instructions]]
 
 Usage:
