@@ -14,6 +14,8 @@ Once you're comfortable with invoking the ```play``` application, you should be 
 
 Currently, this also requires a local PostgreSQL database, but you can create a new configuration file and use the H2 in-memory DB instead. (TODO we should create one of these and add it to the repo)
 
+    play -Dconfig.file=conf/dev.conf run
+
 At this point, you should be able to make minor bug changes and test them locally.
 
 ## Understanding the W3ACT codebase
