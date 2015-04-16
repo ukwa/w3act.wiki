@@ -12,7 +12,7 @@ Once you're comfortable with invoking the ```play``` application, you should be 
 
     play run
 
-Currently, this also requires a local PostgreSQL database, but you can create a new configuration file and use the H2 in-memory DB instead. (TODO we should create one of these and add it to the repo)
+Currently, this also requires a local PostgreSQL database, but you can use a dev configuration file and use the H2 in-memory DB instead along with some dummy data from the conf/accounts.yml file (which specifies a username and password you can access the application with).
 
     play -Dconfig.file=conf/dev.conf run
 
