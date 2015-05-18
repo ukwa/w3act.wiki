@@ -9,7 +9,7 @@ Content-Type: application/json
 	"wayback_timestamp":<String>,
 	"landing_page_url":<String>,
 	"document_url":<String>,
-	"filename":<String>
+	"filename":<String>,
 	"size":<long>
 	},
 	<further documents>
@@ -24,7 +24,7 @@ Content-Type: application/json
 	"wayback_timestamp":"20150303002015",
 	"landing_page_url":"http://www.thinknpc.org/publications/show-and-tell/",
 	"document_url":"http://www.thinknpc.org/publications/show-and-tell/show-and-tell_charities-polling-evidence-of-doing-good/?post-parent=13114",
-	"filename":"Show-and-tell_charities-polling-evidence-of-doing-good.pdf"
+	"filename":"Show-and-tell_charities-polling-evidence-of-doing-good.pdf",
 	"size":94098
 	}]
 
