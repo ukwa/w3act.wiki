@@ -1,4 +1,4 @@
-This page summarizes the installation of DDHAPT and is a supplement of the general [[Installation Instructions]] page.
+This page summarizes the installation of DDHAPT and is a supplement to the general [[Installation Instructions]] page.
 
 Deployment Procedure
 --------------------
