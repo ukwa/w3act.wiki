@@ -5,7 +5,7 @@ Deployment Procedure
 
 * download w3act-x.x.zip from https://github.com/ukwa/w3act/releases
 
-* install additional software
+* install required software
   * Java 7
   * install PostgreSQL and set up database
   * pdf2htmlEX (there is also an installation script in conf/converter/build-pdf2htmlEX-2.12.sh)
