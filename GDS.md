@@ -1,3 +1,9 @@
+* Crawling
+    * gov.uk session-based CSS caching makes crawling hard
+* Association
+* Embedding metadata (PDF or Landing Page)
+
+
 
 * [DDHAPT Watched Targets](https://www.webarchive.org.uk/act-ddhapt/overview/watchedtargets)
     * [searching by gov](https://www.webarchive.org.uk/act-ddhapt/documents/list?status=NEW&s=title&o=asc&f=gov&action=Search&user=&service=All&startdate=&enddate=)
