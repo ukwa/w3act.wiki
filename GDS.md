@@ -7,6 +7,6 @@
     * [Example that is not in a stream we know about - in fact it's in two streams](https://www.gov.uk/government/publications/probation-trust-annual-report-and-accounts-2013-2014)
 
 
-* schema.org standard for embedded metadata [blog](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)
+* Use [schema.org](http://schema.org/) standard for embedded metadata? [blog](http://blog.schema.org/2014/09/schemaorg-support-for-bibliographic_2.html)
     * [CreativeWork](https://schema.org/CreativeWork)
     * [Periodical](http://schema.org/Periodical#examples)
