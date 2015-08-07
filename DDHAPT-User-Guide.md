@@ -1,4 +1,4 @@
-<span id="_Toc406831360" class="anchor"><span id="_Toc406831426" class="anchor"><span id="_Toc406989525" class="anchor"><span id="_Toc406989663" class="anchor"><span id="_Toc407069747" class="anchor"><span id="_Toc406225900" class="anchor"><span id="_Toc406226103" class="anchor"></span></span></span></span></span></span></span>
+
 
 ***Digital Documents Harvesting and Processing Tool***
 
@@ -61,7 +61,7 @@ CONTENTS LIST
 
 8. Parameters for Behind-Barrier Sites 14
 
-<span id="_Toc419903330" class="anchor"><span id="_Toc406831362" class="anchor"><span id="_Toc406831428" class="anchor"><span id="_Toc406989527" class="anchor"><span id="_Toc406989665" class="anchor"><span id="_Toc407069749" class="anchor"><span id="_Toc436650509" class="anchor"><span id="_Toc436650580" class="anchor"><span id="_Toc436650600" class="anchor"><span id="_Toc437051593" class="anchor"><span id="_Toc437053230" class="anchor"></span></span></span></span></span></span></span></span></span></span></span>Introduction
+Introduction
 =================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
 
 This document should guide a user through the creation of a Watched Target, the definition of Journal Titles associated with a Watched Target, the harvesting of Documents related to the Target, and the editing of Document metadata.
@@ -674,7 +674,7 @@ In some cases (duplicate or near-duplicate Documents), a third special link will
 
 The User can mark an Alert as “Read” by checking its selection box (in the final column) and clicking on the “Mark As Read” button. The User can delete an Alert by checking the box in the final column and clicking the “Delete” button. Alternatively, the User can select (or de-select) all Alerts in the list by checking the box in the column header, and delete all selected Alerts by clicking on the “Delete” button (or mark all selected Alerts as read by clicking on the “Mark As Read” button).
 
-<span id="_Ref419717207" class="anchor"><span id="_Toc419903335" class="anchor"><span id="_Ref416428923" class="anchor"></span></span></span>Importing CSV files in Microsoft Excel
+Importing CSV files in Microsoft Excel
 ===================================================================================================================================================================================
 
 If you have exported a Report from DDHAPT, you will probably want to open it with MS Excel in order to carry out additional analysis. In order to do this, follow the following steps (valid for MS Excel 2010):
@@ -699,7 +699,7 @@ If you have exported a Report from DDHAPT, you will probably want to open it wit
 
 9.  Select “File” – “Save” in order to save the report as an Excel spreadsheet (.xlsx or .xls)
 
-<span id="_Ref419717875" class="anchor"><span id="_Toc419903336" class="anchor"></span></span>Sample Document URL Schemes
+Sample Document URL Schemes
 =========================================================================================================================
 
 The “Document URL Scheme” serves as a filter that ensures that unwanted PDFs are not included in the Watched Target crawl. The general rule for defining a Document URL Scheme is to start with the URL of an interesting Document, remove the leading or , and then trim the result string to the part that you expect to be common to all related PDFs.
@@ -714,7 +714,7 @@ Several examples of this process are given in the following table:
 | http://bmdynamics.com/issue\_pdf/bmd110501-%2001-14.pdf                                                                                              | **bmdynamics.com/issue\_pdf**                                          |
 | http://www.cipd.co.uk/binaries/labour-market-outlook\_2014-summer.pdf                                                                                | **www.cipd.co.uk/binaries**                                            |
 
-<span id="_Ref419717817" class="anchor"><span id="_Toc419903337" class="anchor"></span></span>Parameters for Behind-Barrier Sites
+Parameters for Behind-Barrier Sites
 =================================================================================================================================
 
 Behind-barrier sites are those that require access credentials in order to access the Documents of interest. Such sites are a challenge to the automated crawling process, but custom BL modifications of the Heritrix software do support these kinds of site. However, additional information about the site in question is required.
