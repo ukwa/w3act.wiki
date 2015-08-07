@@ -1,6 +1,3 @@
-Document Harvesting Process
-===========================
-
 1.  Login with your personal credentials
 
     1.  Email address
