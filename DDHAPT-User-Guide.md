@@ -1,4 +1,3 @@
-
 This document should guide a user through the creation of a Watched Target, the definition of Journal Titles associated with a Watched Target, the harvesting of Documents related to the Target, and the editing of Document metadata.
 
 - [[Document Harvesting Process]]
@@ -11,3 +10,5 @@ This document should guide a user through the creation of a Watched Target, the 
 
 [[include:Alerts]]
 
+
+[[include:Alerts.md]]
