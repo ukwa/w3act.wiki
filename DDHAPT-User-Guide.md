@@ -5,7 +5,7 @@ Contents
 --------
 
 1. Introduction
-2. Document Harvesting Process
+2. [[Document Harvesting Process]]
 3. Navigating the Application
 4. Bulk Ignore
 5. Alerts
