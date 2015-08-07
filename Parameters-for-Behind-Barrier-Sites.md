@@ -6,15 +6,15 @@ Finding the Login and Logout URLs is often a matter of visiting the site in ques
 
 Several examples of this process are given in the following table:
 
-|                     |                                                    |
+|      Field          |         Value                                      |
 |---------------------|----------------------------------------------------|
-| Behind Barrier Site | https://members.example.org.uk                        |
-| Login URL           | https://members.example.org.uk/login.aspx             |
-| Logout URL          | https://members.example.org.uk/members/logout.aspx    |
+| Behind Barrier Site | https://members.example.org.uk                     |
+| Login URL           | https://members.example.org.uk/login.aspx          |
+| Logout URL          | https://members.example.org.uk/members/logout.aspx |
 |                     |                                                    |
-| Behind Barrier Site | http://www.thefoundation.com                   |
-| Login URL           | http://www.thefoundation.com/Login             |
-| Logout URL          | http://www.thefoundation.com/login?logout=true |
+| Behind Barrier Site | http://www.thefoundation.com                       |
+| Login URL           | http://www.thefoundation.com/Login                 |
+| Logout URL          | http://www.thefoundation.com/login?logout=true     |
 
 Special care should be taken in order to not confuse the seed and login domains. For example, the site members.example.org.uk noted above also has a URL at [www.example.org.uk](http://www.example.org.uk), with an associated login page. But this page will not lead the crawler to any PDFs that can be associated with the members.example.org.uk domain.
 
