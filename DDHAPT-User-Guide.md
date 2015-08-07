@@ -8,7 +8,3 @@ This document should guide a user through the creation of a Watched Target, the 
 - [[Sample Document URL Schemes]]
 - [[Parameters for Behind-Barrier Sites]]
 
-[[include:Alerts]]
-
-
-[[include:Alerts.md]]
