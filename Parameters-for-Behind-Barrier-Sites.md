@@ -8,18 +8,14 @@ Several examples of this process are given in the following table:
 
 |                     |                                                    |
 |---------------------|----------------------------------------------------|
-| Behind Barrier Site | https://mde.managers.org.uk                        |
-| Login URL           | https://mde.managers.org.uk/login.aspx             |
-| Logout URL          | https://mde.managers.org.uk/members/logout.aspx    |
+| Behind Barrier Site | https://members.example.org.uk                        |
+| Login URL           | https://members.example.org.uk/login.aspx             |
+| Logout URL          | https://members.example.org.uk/members/logout.aspx    |
 |                     |                                                    |
-| Behind Barrier Site | http://www.theworkfoundation.com                   |
-| Login URL           | http://www.theworkfoundation.com/Login             |
-| Logout URL          | http://www.theworkfoundation.com/login?logout=true |
-|                     |                                                    |
-| Behind Barrier Site |                                                    |
-| Login URL           |                                                    |
-| Logout URL          |                                                    |
+| Behind Barrier Site | http://www.thefoundation.com                   |
+| Login URL           | http://www.thefoundation.com/Login             |
+| Logout URL          | http://www.thefoundation.com/login?logout=true |
 
-Special care should be taken in order to not confuse the seed and login domains. For example, the site mde.managers.org.uk noted above also has a URL at [www.managers.org.uk](http://www.managers.org.uk), with an associated login page. But this page will not lead the crawler to any PDFs that can be associated with the mde.managers.org.uk domain.
+Special care should be taken in order to not confuse the seed and login domains. For example, the site members.example.org.uk noted above also has a URL at [www.example.org.uk](http://www.example.org.uk), with an associated login page. But this page will not lead the crawler to any PDFs that can be associated with the members.example.org.uk domain.
 
 The user is cautioned not to mix protocols when defining these URLs, which is to say, all URLs for a given Target should start with either http:// or https:// (but not a mixture of both).
