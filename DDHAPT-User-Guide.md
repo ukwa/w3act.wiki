@@ -1,79 +1,25 @@
+Digital Documents Harvesting and Processing Tool User Guide
+===========================================================
 
+Contents
+--------
 
-***Digital Documents Harvesting and Processing Tool***
-
-User Guide
-
-*Project Information*
-
-| Author          | Ross King (AIT) | Created on    | 2014-12-02 |
-|-----------------|-----------------|---------------|------------|
-|                 |                 |               |            |
-| Project Manager | Andrew Hughes   |               |            |
-|                 |                 |               |            |
-| SRO             | Alasdair Ball   |               |            |
-|                 |                 |               |            |
-| Approved by     |                 | Date approved |            |
-|                 |                 |               |            |
-
-*Document History*
-
-| Date       | Version | Author          | Change Details                          |
-|------------|---------|-----------------|-----------------------------------------|
-| 2014-12-02 | 0.2     | Ross King (AIT) | Initial Draft                           |
-| 2014-12-05 | 0.3     | Ross King (AIT) | Updated for Release 1                   |
-| 2014-12-10 | 0.31    | Ross King (AIT) | Minor corrections related to v0.3.1     |
-| 2015-01-13 | 0.32    | Ross King (AIT) | Added example Document URL Schemes      |
-| 2015-02-05 | 0.5     | Ross King (AIT) | Updated for Release 2                   |
-| 2015-02-20 | 0.51    | Ross King (AIT) | Instructions for QA flags added         |
-| 2015-02-25 | 0.52    | Ross King (AIT) | Updated for Release-2 Update            |
-| 2015-03-27 | 0.6     | Ross King (AIT) | Updated for pre-Release 3               |
-| 2015-04-10 | 0.7     | Ross King (AIT) | Updated for Release 3                   |
-| 2015-05-07 | 0.8     | Ross King (AIT) | Updated for Release 3 Update            |
-| 2015-05-20 | 1.0     | Ross King (AIT) | Updated based on User Workshop feedback |
-|            |         |                 |                                         |
-
-*Reference Documents*
-
-| Date       | Document Reference                                    | Distribution |
-|------------|-------------------------------------------------------|--------------|
-| 2014-12-05 | UATscript\_v01.xlsx                                   |              |
-| 2015-05-01 | UATscript\_R3prereleaseTEST3290415\_consolidated.xlsx |              |
-
-**
-**
-
-CONTENTS LIST
-
-1. Introduction 3
-
-2. Document Harvesting Process 4
-
-3. Navigating the Application 9
-
-4. Bulk Ignore 12
-
-5. Alerts 12
-
-6. Importing CSV files in Microsoft Excel 13
-
-7. Sample Document URL Schemes 13
-
-8. Parameters for Behind-Barrier Sites 14
+1. Introduction
+2. Document Harvesting Process
+3. Navigating the Application
+4. Bulk Ignore
+5. Alerts
+6. Importing CSV files in Microsoft Excel
+7. Sample Document URL Schemes
+8. Parameters for Behind-Barrier Sites
 
 Introduction
-=================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+------------
 
 This document should guide a user through the creation of a Watched Target, the definition of Journal Titles associated with a Watched Target, the harvesting of Documents related to the Target, and the editing of Document metadata.
 
-This version of the User Guide refers to
-
-**V0.8-ddhapt-beta**
-
-delivered and deployed on 2015-05-07.
-
 Document Harvesting Process
-===========================
+---------------------------
 
 1.  Login with your personal credentials
 
@@ -408,7 +354,7 @@ Document Harvesting Process
         1.  The SIP METS file opens in a new browser tab
 
 Navigating the Application
-==========================
+--------------------------
 
 1.  Login with your personal credentials
 
@@ -623,7 +569,7 @@ Navigating the Application
             1.  OR Click on the “Restore” button in the Action column to return the document to the New list.
 
 Bulk Ignore
-===========
+-----------
 
 This section describes how to “bulk ignore” – that is, to ignore a large block of Documents. This function is particularly useful when a Watched Target is newly defined. The first time a new Watched Target is crawled, a very large number of Documents may be discovered. These may however be uninteresting for harvesting; a Selector is rather interested in Documents that are published **after** a specific date.
 
@@ -654,7 +600,7 @@ The procedure for Bulk Ignore is as follows:
 NOTE: Under the Ignore Tab, this process can be reversed by defining the appropriate filters and clicking the “Restore All” button.
 
 Alerts
-======
+------
 
 Alerts are a new feature in Release 3. These are messages that are automatically generated by the system and assigned to the owner of a Watched Target or Document. Alerts will be generated under various circumstances, such as
 
@@ -675,7 +621,7 @@ In some cases (duplicate or near-duplicate Documents), a third special link will
 The User can mark an Alert as “Read” by checking its selection box (in the final column) and clicking on the “Mark As Read” button. The User can delete an Alert by checking the box in the final column and clicking the “Delete” button. Alternatively, the User can select (or de-select) all Alerts in the list by checking the box in the column header, and delete all selected Alerts by clicking on the “Delete” button (or mark all selected Alerts as read by clicking on the “Mark As Read” button).
 
 Importing CSV files in Microsoft Excel
-===================================================================================================================================================================================
+--------------------------------------
 
 If you have exported a Report from DDHAPT, you will probably want to open it with MS Excel in order to carry out additional analysis. In order to do this, follow the following steps (valid for MS Excel 2010):
 
@@ -700,7 +646,7 @@ If you have exported a Report from DDHAPT, you will probably want to open it wit
 9.  Select “File” – “Save” in order to save the report as an Excel spreadsheet (.xlsx or .xls)
 
 Sample Document URL Schemes
-=========================================================================================================================
+---------------------------
 
 The “Document URL Scheme” serves as a filter that ensures that unwanted PDFs are not included in the Watched Target crawl. The general rule for defining a Document URL Scheme is to start with the URL of an interesting Document, remove the leading or , and then trim the result string to the part that you expect to be common to all related PDFs.
 
@@ -715,7 +661,7 @@ Several examples of this process are given in the following table:
 | http://www.cipd.co.uk/binaries/labour-market-outlook\_2014-summer.pdf                                                                                | **www.cipd.co.uk/binaries**                                            |
 
 Parameters for Behind-Barrier Sites
-=================================================================================================================================
+-----------------------------------
 
 Behind-barrier sites are those that require access credentials in order to access the Documents of interest. Such sites are a challenge to the automated crawling process, but custom BL modifications of the Heritrix software do support these kinds of site. However, additional information about the site in question is required.
 
