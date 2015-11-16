@@ -8,6 +8,11 @@ To start developing W3ACT, you need to set up a local development environment. F
 
 W3ACT uses Play version 2.3.x, and you'll need to set up a local installation along with Oracle Java 8. If you've not used the Play Framework before, you can follow the 'Getting Started' section of  the [Play 2.3.x manual](https://www.playframework.com/documentation/2.3.x/Home)
 
+Before running the W3ACT code with the play framework, you should provide the proxy settings.
+
+    export HTTP_PROXY=http://explorer.bl.uk:3127
+    export HTTPS_PROXY=https://explorer.bl.uk:3127
+
 From version 2.3.x play framework uses the ```activator``` command. Once you're comfortable with invoking the play application, you should be able to start to run W3ACT locally.  
 
     activator run
