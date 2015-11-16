@@ -8,13 +8,13 @@ To start developing W3ACT, you need to set up a local development environment. F
 
 W3ACT uses Play version 2.3.x, and you'll need to set up a local installation along with Oracle Java 8. If you've not used the Play Framework before, you can follow the 'Getting Started' section of  the [Play 2.3.x manual](https://www.playframework.com/documentation/2.3.x/Home)
 
-From version 2.3.x play framework uses the ```activator``` command. Once you're comfortable with invoking the ```play``` application, you should be able to start to run W3ACT locally.  
+From version 2.3.x play framework uses the ```activator``` command. Once you're comfortable with invoking the play application, you should be able to start to run W3ACT locally.  
 
     activator run
 
 Currently, this also requires a local PostgreSQL database, but you can use a dev configuration file and use the H2 in-memory DB instead along with some dummy data from the conf/accounts.yml file (which specifies a username and password you can access the application with).
 
-    play -Dconfig.file=conf/dev.conf run
+    activator -Dconfig.file=conf/dev.conf run
 
 At this point, you should be able to make minor bug changes and test them locally.
 
