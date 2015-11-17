@@ -27,7 +27,7 @@ Check the result via java version:
     # java -version
 
 ### Play
-Play is manually installed, using 'play-2.2.1.zip' from http://www.playframework.com/download. Note this play version is 2.2.1 and should be the system default Play service.
+Play is manually installed, using 'activator-dist-1.3.5.zip' from http://www.playframework.com/download. Note this play version is 2.3.x and should be the system default Play service.
 
 ### Bootstrap
 In order to include bootstrap directory use commands:
@@ -197,15 +197,15 @@ The file tags.yml contains initial set of open tags in the manner:
 
 In order to run the application in development mode, use the run command:
 
-    # play run
+    # activator run
 
 or for debugging
 
-    # play debug run
+    # activator debug run
 
 If the sbt cache causes problems, use:
     
-    # play clean-all
+    # activator clean-all
 
 or one of the required scripts:
  
@@ -224,7 +224,7 @@ Running data import
 For testing use command:
 
     # cd w3act
-    # play test
+    # activator test
 
 Various tests are implemented in this project and can be found in the test/ directory:
 
@@ -250,13 +250,13 @@ Download the project sources from Github and use the stage command to prepare yo
     # git clone https://github.com/ukwa/w3act.git
     # cd w3act
 
-Use play command if it is in path:
+Use activator command if it is in path:
 
-    # play clean stage
+    # activator clean stage
 
 or directly from play installation:
 
-    # /home/ait/Downloads/play-2.2.1/play clean stage
+    # /home/ait/Downloads/activator-dist-1.3.5/w3act/activator clean stage
 
 This cleans and compiles your application and copies it to the target/universal/stage directory. It also creates a service start-up script within target/universal/stage/bin/w3act where 'w3act' is the project’s name.
 Run created script:
@@ -315,7 +315,7 @@ Using the "-Dlogger.file" property you can specify another logback configuration
 
 If you want to deploy your application to the server without any dependency on Play itself you can do this with the dist task. This task will build a binary version of your application and produces a ZIP file in target/universal/w3act-1.0.zip containing all JAR files needed to run your application in the target/universal folder of your application.
 
-    # play dist
+    # activator dist
 
 For Windows users a start script will be produced with a .bat file extension. 
 The Linux you will need to add Unix file permissions. Because when the file is expanded the start script will be required to be set as an executable:
@@ -364,7 +364,7 @@ Main definitions:
     $ PROJECT_NAME=w3act
     $ VERSION="$PROJECT_NAME"-1.0
     $ SOURCES_ZIP="$VERSION".zip
-    $ PLAY_DIR=/etc/default/play-2.2.1
+    $ PLAY_DIR=/etc/default/activator-dist-1.3.5
     $ SOURCE_DIR=target/universal
     $ DIST_ZIP="$PROJECT_NAME"-dist.zip
     $ SYSV_DIR=sysv
@@ -426,7 +426,7 @@ This SysV init script 'w3act' manages w3act services on RHEL
 Expected locations for project and for play framework are:
 
     $ PROJECT_ROOT=/opt/w3act-1.0
-    $ PLAY_DIR=/etc/default/play-2.2.0
+    $ PLAY_DIR=/etc/default/activator-dist-1.3.5
 
 ### Logging
 The logging in a single-line formats with a datestamp per line is defined in play configuration file.
