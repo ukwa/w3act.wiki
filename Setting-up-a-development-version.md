@@ -47,3 +47,7 @@ Note that there are two versions of W3ACT under development - the production 1.x
 ## Making changes
 
 For each issue, we create a new branch that contains the fixes. This can be initially developed and tested separately, and them merged into master for final testing.
+
+## Setting up test data
+
+It's possible to use a Python command-line tool to submit data to W3ACT for testing. See [here](https://github.com/ukwa/python-shepherd#w3actpy---w3act-command-line-client)
