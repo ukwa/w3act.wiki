@@ -23,6 +23,17 @@ Currently, this also requires a local PostgreSQL database, but you can use a dev
 
 At this point, you should be able to make minor bug changes and test them locally.
 
+
+## Using Eclipse
+
+You can generate or update the project files for Eclipse as follows:
+
+    activator -Dconfig.file=conf/dev.conf eclipse
+
+...but note that if you make large changes, like adding a controller, you'll need to rerun this and refresh Eclipse to pick up the new classes/routes/etc.
+
+You should be able to import the w3act folder into Eclipse directly from the file system. Checkout it out of GitHub from inside Eclipse should also work.
+
 ## Understanding the W3ACT codebase
 
 You can look at the [README](https://github.com/ukwa/w3act#w3act) and the [wiki](https://github.com/ukwa/w3act/wiki). However, some of the documentation is out of date, so please get in touch if the information you are seeing does not make sense. 
